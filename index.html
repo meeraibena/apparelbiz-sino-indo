@@ -628,6 +628,15 @@
             <label><span id="targetPriceLabel">Target Unit Price Cap</span><span id="priceValDisplay">$15.00 / pc</span></label>
             <input type="range" id="priceSlider" min="2" max="25" step="0.5" value="15" oninput="updateFilterLabels(); renderPartners()" />
           </div>
+          <div class="slider-box">
+            <label for="ecoFilter">Eco material</label>
+            <select class="form-select" id="ecoFilter" onchange="renderPartners()">
+              <option value="0">Any</option>
+              <option value="40">Score 40 or higher</option>
+              <option value="50">Score 50 or higher</option>
+              <option value="60">Score 60 or higher</option>
+            </select>
+          </div>
         </div>
       </div>
 
@@ -2614,6 +2623,7 @@ const ABX=(function(){
       document.getElementById('discoverySearchInput').value = '';
       document.getElementById('moqSlider').value = 1000;
       document.getElementById('priceSlider').value = 15;
+      document.getElementById('ecoFilter').value = '0';
       updateFilterLabels();
       applyTranslations();
       renderPartners();
@@ -2692,6 +2702,24 @@ const ABX=(function(){
     }
 
 
+    function ecoScore(p) {
+      const ECO=[['organic cotton',85],['recycled polyester',75],['bamboo rayon',55],['hemp',90],['linen',85],['tencel',85],['lyocell',85],['modal',70],['sorona',65],['bamboo',55],['silk',50],['cotton',45],['rayon',40],['viscose',40],['polyester',30],['nylon',30],['leather',20],['spandex',20],['acrylic',15]];
+      const rate = text => {
+        let s = String(text || '').toLowerCase(), found = [];
+        ECO.forEach(([name, pts]) => {
+          if (!s.includes(name)) return;
+          const m = s.match(new RegExp('([\\d.]+)\\s*%[^%/,+&]*?' + name));
+          found.push([pts, m ? Number(m[1]) : 0]);
+          s = s.split(name).join(' ');
+        });
+        if (!found.length) return null;
+        const weighted = found.every(f => f[1] > 0);
+        return Math.round(found.reduce((a, f) => a + f[0] * (weighted ? f[1] : 1), 0) / found.reduce((a, f) => a + (weighted ? f[1] : 1), 0));
+      };
+      const scores = p.products.filter(x => normalizeHalalStatus(x.halalStatus) !== 'non_halal').map(x => rate(x.fabric)).filter(n => n !== null);
+      return scores.length ? Math.max(...scores) : rate(p.fabricSpec);
+    }
+
     function renderPartners() {
       renderMyPostedListings();
       const targetSide = getActiveSide() === 'importer' ? 'manufacturer' : 'importer';
@@ -2707,6 +2735,8 @@ const ABX=(function(){
         if (p.side !== targetSide) return false;
         if (activeCategory !== 'All Categories' && !p.categories.includes(activeCategory)) return false;
         if (p.moq > maxMoq || p.priceUsd > maxPrice) return false;
+        const minEco = Number(document.getElementById('ecoFilter').value);
+        if (minEco && !(ecoScore(p) >= minEco)) return false;
         const productStatuses = (p.products || []).map(pr => normalizeHalalStatus(pr.halalStatus));
         const hasPendingOrNonHalal = productStatuses.some(st => st === 'non_halal' || st === 'needs_review')
           || String(p.halalStatus || '').toLowerCase() === 'halal_pending';
@@ -2774,6 +2804,7 @@ const ABX=(function(){
                 ${halalBadge}
                 ${haramBadge}
                 ${p.side === 'manufacturer' ? ABX.badge(p) : ''}
+                <span class="rating-row">${ecoScore(p) === null ? 'Eco: not rated' : 'Eco ' + ecoScore(p) + '/100'}</span>
                 ${trust.hasHistory ? `<span class="rating-row"><span class="rating-stars">★★★★★</span> <strong>${ratingVal}</strong> (${reviewVal}) • ${onTimeVal}% on-time</span>` : `<span class="rating-row">No trades yet</span>`}
                 <button type="button" class="${followClass}" onclick="toggleFollowPartner('${p.id}')">${followLabel}</button>
               </div>
@@ -3122,7 +3153,7 @@ const ABX=(function(){
 <script>
 (function(){
 document.querySelector('.nav-tabs').insertAdjacentHTML('beforeend','<button class="nav-tab" data-view="tools" onclick="navigateTo(\'tools\');abxTools()">4 Tools</button>');
-document.querySelector('main').insertAdjacentHTML('beforeend',"<section id=\"view-tools\" class=\"view-section\"><div class=\"two-col-grid\">\n<div class=\"panel-card\"><div class=\"panel-title\" style=\"margin-bottom:10px\">Eco-material score</div><label class=\"form-label\">Fabric mix with percentages<input class=\"form-input\" id=\"ecoIn\" placeholder=\"cotton 65, sorona 35\"></label><div id=\"ecoOut\" role=\"status\"></div><small>A rough planning guide, not a certification.</small></div>\n<div class=\"panel-card\"><div class=\"panel-title\" style=\"margin-bottom:10px\">Recycling locator</div><label class=\"form-label\">City or area<input class=\"form-input\" id=\"rcCity\" value=\"Tanah Abang, Jakarta\"></label><div id=\"rcOut\"></div></div>\n<div class=\"panel-card\"><div class=\"panel-title\" style=\"margin-bottom:10px\">Tiered MOQ matcher</div><div class=\"spec-grid-2\"><label class=\"form-label\">Order quantity (pcs)<input class=\"form-input\" id=\"tQty\" type=\"number\" value=\"300\"></label><label class=\"form-label\">Max price per piece (USD)<input class=\"form-input\" id=\"tMax\" type=\"number\" value=\"8\" step=\"0.1\"></label><label class=\"form-label\">Max lead time (days)<input class=\"form-input\" id=\"tDays\" type=\"number\" value=\"30\"></label></div><div id=\"tOut\"></div><small>Volume discounts are estimates (5% from 300 pcs, 10% from 1,000). Confirm by RFQ.</small></div>\n<div class=\"panel-card\"><div class=\"panel-title\" style=\"margin-bottom:10px\">Instagram and TikTok captions</div><label class=\"form-label\">Product<select class=\"form-select\" id=\"scProd\"></select></label><label class=\"form-label\">Platform<select class=\"form-select\" id=\"scPlat\"><option>Instagram</option><option>TikTok</option></select></label><label class=\"form-label\">Language<select class=\"form-select\" id=\"scLang\"><option value=\"id\">Bahasa Indonesia</option><option value=\"en\">English</option></select></label><textarea class=\"form-input\" id=\"scText\" rows=\"7\" aria-label=\"Caption\"></textarea><button type=\"button\" class=\"btn-primary-crimson\" id=\"scCopy\" style=\"margin:8px 0\">Copy caption</button></div>\n<div class=\"panel-card\"><div class=\"panel-title\" style=\"margin-bottom:10px\">KOL tracker</div><div class=\"spec-grid-2\"><label class=\"form-label\">Creator handle<input class=\"form-input\" id=\"kName\" placeholder=\"@handle\"></label><label class=\"form-label\">Average views<input class=\"form-input\" id=\"kViews\" type=\"number\" min=\"0\"></label><label class=\"form-label\">Likes + comments + shares<input class=\"form-input\" id=\"kEng\" type=\"number\" min=\"0\"></label><label class=\"form-label\">Fee per post (Rp)<input class=\"form-input\" id=\"kFee\" type=\"number\" min=\"0\"></label></div><button type=\"button\" class=\"btn-primary-crimson\" id=\"kAdd\" style=\"margin:8px 0\">Add creator</button><div id=\"kOut\"></div></div>\n<div class=\"panel-card\"><div class=\"panel-title\" style=\"margin-bottom:10px\">Inventory alerts</div><div id=\"invMode\" style=\"font-size:13px;margin-bottom:8px\"></div><div id=\"invForm\"><label class=\"form-label\">Product name or SKU<input class=\"form-input\" id=\"iName\" ></label><label class=\"form-label\">Stock now (pcs)<input class=\"form-input\" id=\"iQty\" type=\"number\" min=\"0\"></label><button type=\"button\" class=\"btn-primary-crimson\" id=\"iSave\" style=\"margin:8px 0\">Update stock</button></div><div id=\"invList\"></div></div>\n</div></section>\n");
+document.querySelector('main').insertAdjacentHTML('beforeend',"<section id=\"view-tools\" class=\"view-section\"><div class=\"two-col-grid\">\n<div class=\"panel-card\"><div class=\"panel-title\" style=\"margin-bottom:10px\">Recycling locator</div><label class=\"form-label\">City or area<input class=\"form-input\" id=\"rcCity\" value=\"Tanah Abang, Jakarta\"></label><div id=\"rcOut\"></div></div>\n<div class=\"panel-card\"><div class=\"panel-title\" style=\"margin-bottom:10px\">Tiered MOQ matcher</div><div class=\"spec-grid-2\"><label class=\"form-label\">Order quantity (pcs)<input class=\"form-input\" id=\"tQty\" type=\"number\" value=\"300\"></label><label class=\"form-label\">Max price per piece (USD)<input class=\"form-input\" id=\"tMax\" type=\"number\" value=\"8\" step=\"0.1\"></label><label class=\"form-label\">Max lead time (days)<input class=\"form-input\" id=\"tDays\" type=\"number\" value=\"30\"></label></div><div id=\"tOut\"></div><small>Volume discounts are estimates (5% from 300 pcs, 10% from 1,000). Confirm by RFQ.</small></div>\n<div class=\"panel-card\"><div class=\"panel-title\" style=\"margin-bottom:10px\">Instagram and TikTok captions</div><label class=\"form-label\">Product<select class=\"form-select\" id=\"scProd\"></select></label><label class=\"form-label\">Platform<select class=\"form-select\" id=\"scPlat\"><option>Instagram</option><option>TikTok</option></select></label><label class=\"form-label\">Language<select class=\"form-select\" id=\"scLang\"><option value=\"id\">Bahasa Indonesia</option><option value=\"en\">English</option></select></label><textarea class=\"form-input\" id=\"scText\" rows=\"7\" aria-label=\"Caption\"></textarea><button type=\"button\" class=\"btn-primary-crimson\" id=\"scCopy\" style=\"margin:8px 0\">Copy caption</button></div>\n<div class=\"panel-card\"><div class=\"panel-title\" style=\"margin-bottom:10px\">KOL tracker</div><div class=\"spec-grid-2\"><label class=\"form-label\">Creator handle<input class=\"form-input\" id=\"kName\" placeholder=\"@handle\"></label><label class=\"form-label\">Average views<input class=\"form-input\" id=\"kViews\" type=\"number\" min=\"0\"></label><label class=\"form-label\">Likes + comments + shares<input class=\"form-input\" id=\"kEng\" type=\"number\" min=\"0\"></label><label class=\"form-label\">Fee per post (Rp)<input class=\"form-input\" id=\"kFee\" type=\"number\" min=\"0\"></label></div><button type=\"button\" class=\"btn-primary-crimson\" id=\"kAdd\" style=\"margin:8px 0\">Add creator</button><div id=\"kOut\"></div></div>\n<div class=\"panel-card\"><div class=\"panel-title\" style=\"margin-bottom:10px\">Inventory alerts</div><div id=\"invMode\" style=\"font-size:13px;margin-bottom:8px\"></div><div id=\"invForm\"><label class=\"form-label\">Product name or SKU<input class=\"form-input\" id=\"iName\" ></label><label class=\"form-label\">Stock now (pcs)<input class=\"form-input\" id=\"iQty\" type=\"number\" min=\"0\"></label><button type=\"button\" class=\"btn-primary-crimson\" id=\"iSave\" style=\"margin:8px 0\">Update stock</button></div><div id=\"invList\"></div></div>\n</div></section>\n");
 })();
 
 (function(){
@@ -3130,15 +3161,6 @@ const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}, put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const row=(a,b='')=>`<div class="inquiry-row" style="margin-top:8px;padding:10px;font-size:13px"><div>${a}</div>${b}</div>`;
 
-const ECO=[['organic cotton',85],['recycled polyester',75],['hemp',90],['linen',85],['tencel',85],['lyocell',85],['modal',70],['sorona',65],['bamboo',55],['silk',50],['cotton',45],['rayon',40],['viscose',40],['polyester',30],['nylon',30],['leather',20],['spandex',20],['acrylic',15]];
-$('ecoIn').oninput=()=>{
-  let sum=0,total=0,unknown=[];
-  $('ecoIn').value.toLowerCase().split(/[,;+]/).map(s=>s.trim()).filter(Boolean).forEach(part=>{
-    const m=ECO.find(e=>part.includes(e[0])), pct=parseFloat((part.match(/[\d.]+/)||[])[0]);
-    if(!m||!(pct>0))unknown.push(part); else{sum+=m[1]*pct;total+=pct;}
-  });
-  $('ecoOut').innerHTML=unknown.length?'Add a percentage and a listed fibre for: '+esc(unknown.join(', ')):!total?'':Math.abs(total-100)>0.5?`Percentages add to ${total}, not 100.`:`<div class="match-pct">${Math.round(sum/total)}/100</div>`;
-};
 function recycle(){
   const c=$('rcCity').value.trim();
   $('rcOut').innerHTML=[['Textile recycling','textile recycling'],['Clothing donation','donasi pakaian bekas'],['Waste banks','bank sampah']].map(x=>row(x[0],`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x[1]+' '+c)}">Search map</a>`)).join('')+'<small>Call ahead to confirm they accept textiles.</small>';
