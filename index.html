@@ -753,7 +753,7 @@
           </div>
           <div class="form-group" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;">
             <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;cursor:pointer;">
-              <input type="checkbox" id="fwExcludeHaram" checked onchange="window.ApparelBizFramework && window.ApparelBizFramework.runFrameworkQuickCheck()" />
+              <input type="checkbox" id="fwExcludeHaram" onchange="window.ApparelBizFramework && window.ApparelBizFramework.runFrameworkQuickCheck()" />
               Exclude Haram Materials &amp; Alcohol Dyes
             </label>
             <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;cursor:pointer;">
@@ -2023,6 +2023,20 @@ const ABX=(function(){
             colors: 'Washed Charcoal, Off-White, Forest Pine',
             climateNote: 'Quick-dry inner yarn pulls perspiration away from skin.',
             image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80'
+          },
+          {
+            id: 'kq-haram-01',
+            name: 'Pig Leather Trim Utility Jacket (Sample)',
+            sku: 'KQ-PL-900',
+            priceUsd: 11.50,
+            moq: 200,
+            fabric: 'Cotton twill with pig leather collar and patch',
+            sizes: 'M, L, XL',
+            colors: 'Khaki, Black',
+            climateNote: 'Demo listing that shows how non-halal items are flagged.',
+            halalStatus: 'non_halal',
+            halalReasons: ['Contains pig leather'],
+            image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=80'
           }
         ]
       },
@@ -3047,5 +3061,63 @@ const ABX=(function(){
     })();
   </script>
   <script>window.ApparelBizFramework&&window.ApparelBizFramework.runFrameworkQuickCheck();</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script>
+(function(){
+  const sb = window.supabase && window.supabase.createClient('https://mtqlcixutqhytqgstbas.supabase.co', 'sb_publishable_cI3yWIo5SYd2W2L-QVyBdg_RRdOsgzP');
+  const $ = id => document.getElementById(id);
+  const fail = msg => { const el = $('authErrorMsg'); el.textContent = msg; el.style.display = 'block'; };
+  async function use(user) {
+    const { data: p, error } = await sb.from('profiles').select('role,company,city,focus').eq('id', user.id).single();
+    if (error) throw error;
+    // strip angle brackets: the page inserts these as HTML
+    const clean = s => String(s || '').replace(/[<>"'`]/g, '');
+    state.account = { supabaseId: user.id, email: clean(user.email), role: p.role, company: clean(p.company), city: clean(p.city), focus: clean(p.focus),
+      tradeId: (p.role === 'manufacturer' ? 'CN-MFG-' : 'ID-IMP-') + user.id.slice(0, 6).toUpperCase(), partnerId: 'member-' + user.id };
+    localStorage.setItem('apparelbiz_session_account', JSON.stringify(state.account));
+    await syncFromBackend();
+    state.registeredAccounts = [state.account];
+    syncAccountPartnersIntoCatalog(); renderHeaderAndStrip(); renderAccountProfileView(); renderPartners();
+  }
+  window.handleAccountSubmit = async function (event) {
+    event.preventDefault();
+    $('authErrorMsg').style.display = 'none';
+    if (!sb) return fail('Could not reach the login service. Check your connection and reload.');
+    const email = $('authEmailInput').value.trim().toLowerCase(), password = $('authPasswordInput').value.trim();
+    try {
+      let res;
+      if (state.authMode === 'signin') res = await sb.auth.signInWithPassword({ email, password });
+      else {
+        const company = $('regCompanyInput').value.trim(), city = $('regCityInput').value.trim();
+        if (!company || !city || password.length < 6) return fail('Please complete all fields (password min 6 chars).');
+        res = await sb.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + location.pathname,
+          data: { role: state.registerRole, company, city, focus: $('regFocusInput').value } } });
+      }
+      if (res.error) return fail(res.error.message);
+      if (!res.data.session) return fail('Check your email and click the confirmation link, then sign in.');
+      await use(res.data.user);
+      showToast(state.account.company);
+    } catch (err) { fail(err.message); }
+  };
+  window.handleUpdateAccountProfile = async function (event) {
+    event.preventDefault();
+    if (!sb || !state.account) return;
+    const changes = { company: $('mgmtCompanyInput').value.trim(), city: $('mgmtCityInput').value.trim(), focus: $('mgmtFocusInput').value.trim() };
+    const { error } = await sb.from('profiles').update(changes).eq('id', state.account.supabaseId);
+    if (error) return showToast(error.message);
+    const { data } = await sb.auth.getUser();
+    await use(data.user);
+    showToast(t('toastProfileUpdated'));
+  };
+  const localSignOut = window.signOutAccount;
+  window.signOutAccount = async function () { if (sb) await sb.auth.signOut(); localSignOut(); };
+  // restore the login after a page reload
+  window.addEventListener('load', async () => {
+    const data = sb && (await sb.auth.getSession()).data;
+    if (data && data.session) return use(data.session.user).catch(e => showToast(e.message));
+    if (state.account) localSignOut();
+  });
+})();
+</script>
 </body>
 </html>
