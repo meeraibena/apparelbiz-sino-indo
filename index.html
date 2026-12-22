@@ -3105,6 +3105,8 @@ const ABX=(function(){
     const clean = s => String(s || '').replace(/[<>"'`]/g, '');
     state.account = { supabaseId: user.id, email: clean(user.email), role: p.role, company: clean(p.company), city: clean(p.city), focus: clean(p.focus),
       tradeId: (p.role === 'manufacturer' ? 'CN-MFG-' : 'ID-IMP-') + user.id.slice(0, 6).toUpperCase(), partnerId: 'member-' + user.id };
+    const seed = SEED_ACCOUNTS.find(a => a.email === state.account.email);
+    if (seed) Object.assign(state.account, { partnerId: seed.partnerId, tradeId: seed.tradeId });
     localStorage.setItem('apparelbiz_session_account', JSON.stringify(state.account));
     await syncFromBackend();
     state.registeredAccounts = [state.account];
@@ -3117,7 +3119,13 @@ const ABX=(function(){
     const demo = state.authMode === 'signin' && SEED_ACCOUNTS.find(a =>
       a.email === $('authEmailInput').value.trim().toLowerCase() && a.password === $('authPasswordInput').value.trim());
     if (demo) {
-      if (sb) await sb.auth.signOut();
+      if (sb) {
+        try {
+          const res = await sb.auth.signInWithPassword({ email: demo.email, password: demo.password });
+          if (!res.error) { await use(res.data.user); return showToast(state.account.company); }
+        } catch (e) { console.warn('Demo account falling back to local mode', e); }
+        await sb.auth.signOut();
+      }
       state.account = { ...demo };
       localStorage.setItem('apparelbiz_session_account', JSON.stringify(state.account));
       await syncFromBackend();
@@ -3210,8 +3218,7 @@ $('kOut').onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){kols.splice(+
 let inv=[],shared=false,watch=get('abx_watch',{});
 const key=r=>r.owner+'|'+r.product_name;
 function drawInv(){
-  const maker=state.account&&state.account.role==='manufacturer';
-  $('invForm').style.display=maker||!shared?'block':'none';
+  $('invForm').style.display=!shared||state.account?.supabaseId?'block':'none';
   $('invMode').textContent=shared?'Live: stock updates reach everyone with this page open.':'Demo mode: stock is saved in this browser only.';
   $('invList').innerHTML=inv.map((r,i)=>row(`<strong>${esc(r.product_name)}</strong><br>${esc(r.company)}: ${r.qty} pcs`,`<label>Alert below <input class="form-input" style="width:90px" type="number" min="0" data-i="${i}" value="${watch[key(r)]??''}"></label>`)).join('')||'<small>No stock posted yet.</small>';
 }
@@ -3225,6 +3232,7 @@ async function load(){
 $('iSave').onclick=async()=>{
   const n=$('iName').value.trim(),q=$('iQty').value;
   if(!n||q===''||+q<0||!Number.isInteger(+q))return showToast('Enter a product and a whole number of pieces');
+  if(shared&&!state.account?.supabaseId)return showToast('Sign in to update shared stock');
   const r={owner:shared?state.account.supabaseId:'local',company:state.account?state.account.company:'Demo factory',product_name:n,qty:+q};
   if(shared){const {error}=await abxSb.from('inventory').upsert(r);if(error)return showToast(error.message);}
   upsert(r);if(!shared)put('abx_inv',inv);drawInv();
