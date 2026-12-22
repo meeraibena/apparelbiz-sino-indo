@@ -2273,7 +2273,7 @@ const ABX=(function(){
           priceUsd: 5.80,
           leadTimeDays: isMfg ? 14 : 18,
           baseMatch: 95,
-          followsUserBack: true,
+          followsUserBack: false,
           products: [{
             id: `prod-init-${acc.partnerId}`,
             name: `${acc.company} — ${acc.focus} Line`,
@@ -3087,7 +3087,6 @@ const ABX=(function(){
 
       setLanguage(currentLang);
       updateFilterLabels();
-      await syncFromBackend();
       setInterval(() => { if (backendConnected) syncFromBackend(); }, 5000);
     })();
   </script>
@@ -3109,29 +3108,11 @@ const ABX=(function(){
     if (seed) Object.assign(state.account, { partnerId: seed.partnerId, tradeId: seed.tradeId });
     localStorage.setItem('apparelbiz_session_account', JSON.stringify(state.account));
     await syncFromBackend();
-    state.registeredAccounts = [state.account];
     syncAccountPartnersIntoCatalog(); renderHeaderAndStrip(); renderAccountProfileView(); renderPartners();
   }
   window.handleAccountSubmit = async function (event) {
     event.preventDefault();
     $('authErrorMsg').style.display = 'none';
-    // built-in demo accounts sign in locally, not through Supabase
-    const demo = state.authMode === 'signin' && SEED_ACCOUNTS.find(a =>
-      a.email === $('authEmailInput').value.trim().toLowerCase() && a.password === $('authPasswordInput').value.trim());
-    if (demo) {
-      if (sb) {
-        try {
-          const res = await sb.auth.signInWithPassword({ email: demo.email, password: demo.password });
-          if (!res.error) { await use(res.data.user); return showToast(state.account.company); }
-        } catch (e) { console.warn('Demo account falling back to local mode', e); }
-        await sb.auth.signOut();
-      }
-      state.account = { ...demo };
-      localStorage.setItem('apparelbiz_session_account', JSON.stringify(state.account));
-      await syncFromBackend();
-      syncAccountPartnersIntoCatalog(); renderHeaderAndStrip(); renderAccountProfileView(); renderPartners();
-      return showToast(demo.company);
-    }
     if (!sb) return fail('Could not reach the login service. Check your connection and reload.');
     const email = $('authEmailInput').value.trim().toLowerCase(), password = $('authPasswordInput').value.trim();
     try {
@@ -3163,11 +3144,67 @@ const ABX=(function(){
   };
   const localSignOut = window.signOutAccount;
   window.signOutAccount = async function () { if (sb) await sb.auth.signOut(); localSignOut(); };
+  // shared data: answer the page's server calls from Supabase
+  const clean = v => typeof v === 'string' ? v.replace(/[<>"'`&\\]/g, '') : Array.isArray(v) ? v.map(clean)
+    : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, clean(x)])) : v;
+  const ok = r => { if (r.error) throw new Error(r.error.message); return r.data || []; };
+  window.apiRequest = async function (path, options = {}) {
+    if (!sb) throw new Error('Database unavailable');
+    const body = options.body ? JSON.parse(options.body) : {};
+    const session = (await sb.auth.getSession()).data.session;
+    const uid = session && session.user.id;
+    if (path === '/api/state') {
+      const [members, listings, follows, messages, inquiries] = (await Promise.all([
+        sb.rpc('members'),
+        sb.from('abx_listings').select('*').order('created_at', { ascending: false }),
+        sb.from('abx_follows').select('*'),
+        sb.from('abx_messages').select('*').order('id'),
+        sb.from('abx_inquiries').select('*').order('id', { ascending: false })
+      ])).map(ok);
+      const ids = Object.fromEntries(members.map(m => [m.id, m.partner_id]));
+      const P = id => ids[id] || 'member-' + id, me = P(uid);
+      const accounts = members.map(m => ({ partnerId: m.partner_id, role: m.role, company: clean(m.company || 'Member'),
+        city: clean(m.city || ''), focus: clean(m.focus || ''), email: clean(m.company || 'Member'),
+        tradeId: (m.role === 'manufacturer' ? 'CN-MFG-' : 'ID-IMP-') + m.id.slice(0, 6).toUpperCase() }));
+      const name = id => (accounts.find(a => a.partnerId === id) || {}).company || 'Member';
+      const state_ = { registeredAccounts: accounts, customListings: [], conversations: {}, followsByPartner: {}, inquiriesByPartner: {} };
+      listings.forEach(l => {
+        const d = clean(l.data), pr = d.product || {};
+        pr.priceUsd = Number(pr.priceUsd) || 0; pr.moq = Number(pr.moq) || 0; pr.id = clean(l.id);
+        if (!/^https:\/\//.test(pr.image || '')) pr.image = FALLBACK_APPAREL_IMG;
+        state_.customListings.push({ ...d, id: clean(l.id), product: pr, ownerPartnerId: P(l.owner) });
+      });
+      follows.forEach(f => (state_.followsByPartner[P(f.follower)] ||= []).push(clean(f.target)));
+      messages.forEach(m => {
+        const from = P(m.sender);
+        (state_.conversations[getConversationKey(from, clean(m.recipient))] ||= []).push({ senderPartnerId: from, sender: name(from),
+          text: clean(m.body), time: new Date(m.created_at).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' }) });
+      });
+      inquiries.forEach(q => {
+        const r = clean(q.record), from = P(q.owner);
+        if (q.owner === uid) (state_.inquiriesByPartner[from] ||= []).push(r);
+        else (state_.inquiriesByPartner[me] ||= []).push({ ...r, partnerId: from, partnerName: name(from) });
+      });
+      return state_;
+    }
+    if (!uid) throw new Error('Please sign in first');
+    if (path === '/api/listings') ok(await sb.from('abx_listings').insert({ id: body.id, data: body }));
+    else if (path.startsWith('/api/listings/')) ok(await sb.from('abx_listings').delete().eq('id', decodeURIComponent(path.split('/').pop())));
+    else if (path === '/api/follows/toggle') {
+      const row = { follower: uid, target: body.targetPartnerId };
+      if (!ok(await sb.from('abx_follows').delete().match(row).select()).length) ok(await sb.from('abx_follows').insert(row));
+    }
+    else if (path === '/api/messages') ok(await sb.from('abx_messages').insert({ recipient: body.targetPartnerId, body: body.text }));
+    else if (path === '/api/inquiries') ok(await sb.from('abx_inquiries').insert({ target: body.record.partnerId, record: body.record }));
+    return {};
+  };
+  window.addEventListener('unhandledrejection', e => showToast((e.reason && e.reason.message) || 'Something went wrong'));
+  syncFromBackend();
   // restore the login after a page reload
   window.addEventListener('load', async () => {
     const data = sb && (await sb.auth.getSession()).data;
     if (data && data.session) return use(data.session.user).catch(e => showToast(e.message));
-    if (state.account && !SEED_ACCOUNTS.some(a => a.email === state.account.email)) localSignOut();
+    if (state.account) localSignOut();
   });
 })();
 </script>
