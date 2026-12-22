@@ -3064,7 +3064,7 @@ const ABX=(function(){
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
 (function(){
-  const sb = window.supabase && window.supabase.createClient('https://mtqlcixutqhytqgstbas.supabase.co', 'sb_publishable_cI3yWIo5SYd2W2L-QVyBdg_RRdOsgzP');
+  const sb = window.abxSb = window.supabase && window.supabase.createClient('https://mtqlcixutqhytqgstbas.supabase.co', 'sb_publishable_cI3yWIo5SYd2W2L-QVyBdg_RRdOsgzP');
   const $ = id => document.getElementById(id);
   const fail = msg => { const el = $('authErrorMsg'); el.textContent = msg; el.style.display = 'block'; };
   async function use(user) {
@@ -3118,6 +3118,88 @@ const ABX=(function(){
     if (state.account) localSignOut();
   });
 })();
+</script>
+<script>
+(function(){
+document.querySelector('.nav-tabs').insertAdjacentHTML('beforeend','<button class="nav-tab" data-view="tools" onclick="navigateTo(\'tools\');abxTools()">4 Tools</button>');
+document.querySelector('main').insertAdjacentHTML('beforeend',"<section id=\"view-tools\" class=\"view-section\"><div class=\"two-col-grid\">\n<div class=\"panel-card\"><div class=\"panel-title\" style=\"margin-bottom:10px\">Eco-material score</div><label class=\"form-label\">Fabric mix with percentages<input class=\"form-input\" id=\"ecoIn\" placeholder=\"cotton 65, sorona 35\"></label><div id=\"ecoOut\" role=\"status\"></div><small>A rough planning guide, not a certification.</small></div>\n<div class=\"panel-card\"><div class=\"panel-title\" style=\"margin-bottom:10px\">Recycling locator</div><label class=\"form-label\">City or area<input class=\"form-input\" id=\"rcCity\" value=\"Tanah Abang, Jakarta\"></label><div id=\"rcOut\"></div></div>\n<div class=\"panel-card\"><div class=\"panel-title\" style=\"margin-bottom:10px\">Tiered MOQ matcher</div><div class=\"spec-grid-2\"><label class=\"form-label\">Order quantity (pcs)<input class=\"form-input\" id=\"tQty\" type=\"number\" value=\"300\"></label><label class=\"form-label\">Max price per piece (USD)<input class=\"form-input\" id=\"tMax\" type=\"number\" value=\"8\" step=\"0.1\"></label><label class=\"form-label\">Max lead time (days)<input class=\"form-input\" id=\"tDays\" type=\"number\" value=\"30\"></label></div><div id=\"tOut\"></div><small>Volume discounts are estimates (5% from 300 pcs, 10% from 1,000). Confirm by RFQ.</small></div>\n<div class=\"panel-card\"><div class=\"panel-title\" style=\"margin-bottom:10px\">Instagram and TikTok captions</div><label class=\"form-label\">Product<select class=\"form-select\" id=\"scProd\"></select></label><label class=\"form-label\">Platform<select class=\"form-select\" id=\"scPlat\"><option>Instagram</option><option>TikTok</option></select></label><label class=\"form-label\">Language<select class=\"form-select\" id=\"scLang\"><option value=\"id\">Bahasa Indonesia</option><option value=\"en\">English</option></select></label><textarea class=\"form-input\" id=\"scText\" rows=\"7\" aria-label=\"Caption\"></textarea><button type=\"button\" class=\"btn-primary-crimson\" id=\"scCopy\" style=\"margin:8px 0\">Copy caption</button></div>\n<div class=\"panel-card\"><div class=\"panel-title\" style=\"margin-bottom:10px\">KOL tracker</div><div class=\"spec-grid-2\"><label class=\"form-label\">Creator handle<input class=\"form-input\" id=\"kName\" placeholder=\"@handle\"></label><label class=\"form-label\">Average views<input class=\"form-input\" id=\"kViews\" type=\"number\" min=\"0\"></label><label class=\"form-label\">Likes + comments + shares<input class=\"form-input\" id=\"kEng\" type=\"number\" min=\"0\"></label><label class=\"form-label\">Fee per post (Rp)<input class=\"form-input\" id=\"kFee\" type=\"number\" min=\"0\"></label></div><button type=\"button\" class=\"btn-primary-crimson\" id=\"kAdd\" style=\"margin:8px 0\">Add creator</button><div id=\"kOut\"></div></div>\n<div class=\"panel-card\"><div class=\"panel-title\" style=\"margin-bottom:10px\">Inventory alerts</div><div id=\"invMode\" style=\"font-size:13px;margin-bottom:8px\"></div><div id=\"invForm\"><label class=\"form-label\">Product name or SKU<input class=\"form-input\" id=\"iName\" ></label><label class=\"form-label\">Stock now (pcs)<input class=\"form-input\" id=\"iQty\" type=\"number\" min=\"0\"></label><button type=\"button\" class=\"btn-primary-crimson\" id=\"iSave\" style=\"margin:8px 0\">Update stock</button></div><div id=\"invList\"></div></div>\n</div></section>\n");
+})();
+
+(function(){
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}, put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const row=(a,b='')=>`<div class="inquiry-row" style="margin-top:8px;padding:10px;font-size:13px"><div>${a}</div>${b}</div>`;
+
+const ECO=[['organic cotton',85],['recycled polyester',75],['hemp',90],['linen',85],['tencel',85],['lyocell',85],['modal',70],['sorona',65],['bamboo',55],['silk',50],['cotton',45],['rayon',40],['viscose',40],['polyester',30],['nylon',30],['leather',20],['spandex',20],['acrylic',15]];
+$('ecoIn').oninput=()=>{
+  let sum=0,total=0,unknown=[];
+  $('ecoIn').value.toLowerCase().split(/[,;+]/).map(s=>s.trim()).filter(Boolean).forEach(part=>{
+    const m=ECO.find(e=>part.includes(e[0])), pct=parseFloat((part.match(/[\d.]+/)||[])[0]);
+    if(!m||!(pct>0))unknown.push(part); else{sum+=m[1]*pct;total+=pct;}
+  });
+  $('ecoOut').innerHTML=unknown.length?'Add a percentage and a listed fibre for: '+esc(unknown.join(', ')):!total?'':Math.abs(total-100)>0.5?`Percentages add to ${total}, not 100.`:`<div class="match-pct">${Math.round(sum/total)}/100</div>`;
+};
+function recycle(){
+  const c=$('rcCity').value.trim();
+  $('rcOut').innerHTML=[['Textile recycling','textile recycling'],['Clothing donation','donasi pakaian bekas'],['Waste banks','bank sampah']].map(x=>row(x[0],`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x[1]+' '+c)}">Search map</a>`)).join('')+'<small>Call ahead to confirm they accept textiles.</small>';
+}
+$('rcCity').oninput=recycle;
+
+const products=()=>partners.filter(p=>p.side==='manufacturer').flatMap(p=>p.products.filter(x=>normalizeHalalStatus(x.halalStatus)!=='non_halal').map(x=>({p,x})));
+function match(){
+  const q=+$('tQty').value,max=+$('tMax').value,days=+$('tDays').value, f=q>=1000?0.9:q>=300?0.95:1;
+  $('tOut').innerHTML=products().map(({p,x})=>({p,x,price:x.priceUsd*f})).sort((a,b)=>a.price-b.price).map(({p,x,price})=>{
+    const why=[q<x.moq&&`needs ${x.moq-q} more pcs`,price>max&&'over budget',p.leadTimeDays>days&&'too slow'].filter(Boolean);
+    return row(`<strong>${esc(x.name)}</strong><br>${esc(p.name)}<br>$${price.toFixed(2)}/pc, MOQ ${x.moq}, ${p.leadTimeDays} days`,`<span class="status-pill">${why.length?why.join(', '):'Match'}</span>`);
+  }).join('');
+}
+['tQty','tMax','tDays'].forEach(i=>$(i).oninput=match);
+
+function caption(){
+  const it=products()[$('scProd').value]; if(!it)return;
+  const x=it.x,id=$('scLang').value==='id',tt=$('scPlat').value==='TikTok';
+  $('scText').value=(id?`${tt?'Cek ini dulu!':'Koleksi baru'} ✨ ${x.name}\nBahan: ${x.fabric}\nWarna: ${x.colors}\nUkuran: ${x.sizes}\nDM untuk harga grosir.`:`${tt?'Wait, look at this!':'New arrival'} ✨ ${x.name}\nFabric: ${x.fabric}\nColours: ${x.colors}\nSizes: ${x.sizes}\nDM us for wholesale pricing.`)+`\n\n#iklan #grosirfashion #tanahabang${tt?' #racuntiktok':' #ootdindonesia'}`;
+}
+['scProd','scPlat','scLang'].forEach(i=>$(i).onchange=caption);
+$('scCopy').onclick=()=>navigator.clipboard.writeText($('scText').value).then(()=>showToast('Caption copied'),()=>showToast('Select the text and copy it'));
+
+let kols=get('abx_kol',[]);
+function drawKol(){
+  $('kOut').innerHTML=kols.map((k,i)=>row(`<strong>${esc(k.n)}</strong><br>Engagement ${(k.e/k.v*100).toFixed(1)}%, Rp ${Math.round(k.f/k.v*1000).toLocaleString('id-ID')} per 1,000 views<br><small>Tracking tag: ?utm_source=kol&utm_campaign=${encodeURIComponent(k.n.replace('@',''))}</small>`,`<button class="btn-outline-sm" data-i="${i}">Delete</button>`)).join('');
+}
+$('kAdd').onclick=()=>{const k={n:$('kName').value.trim(),v:+$('kViews').value,e:+$('kEng').value,f:+$('kFee').value};
+  if(!k.n||!(k.v>0))return showToast('Enter a handle and average views');kols.push(k);put('abx_kol',kols);drawKol();};
+$('kOut').onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){kols.splice(+i,1);put('abx_kol',kols);drawKol();}};
+
+// Inventory: shared and live through Supabase; falls back to this browser only
+let inv=[],shared=false,watch=get('abx_watch',{});
+const key=r=>r.owner+'|'+r.product_name;
+function drawInv(){
+  const maker=state.account&&state.account.role==='manufacturer';
+  $('invForm').style.display=maker||!shared?'block':'none';
+  $('invMode').textContent=shared?'Live: stock updates reach everyone with this page open.':'Demo mode: stock is saved in this browser only.';
+  $('invList').innerHTML=inv.map((r,i)=>row(`<strong>${esc(r.product_name)}</strong><br>${esc(r.company)}: ${r.qty} pcs`,`<label>Alert below <input class="form-input" style="width:90px" type="number" min="0" data-i="${i}" value="${watch[key(r)]??''}"></label>`)).join('')||'<small>No stock posted yet.</small>';
+}
+function check(r){const t=watch[key(r)]; if(t!=null&&r.qty<t)showToast(`Low stock: ${r.product_name} has ${r.qty} pcs`);}
+function upsert(r){const i=inv.findIndex(x=>key(x)===key(r)), old=inv[i]; if(i<0)inv.push(r);else inv[i]=r; if(!old||old.qty!==r.qty)check(r);}
+$('invList').onchange=e=>{const r=inv[e.target.dataset.i];if(!r)return;if(e.target.value==='')delete watch[key(r)];else watch[key(r)]=+e.target.value;put('abx_watch',watch);check(r);};
+async function load(){
+  if(window.abxSb){const {data,error}=await abxSb.from('inventory').select('*');if(!error){shared=true;data.forEach(upsert);drawInv();return;}}
+  get('abx_inv',[]).forEach(upsert);drawInv();
+}
+$('iSave').onclick=async()=>{
+  const n=$('iName').value.trim(),q=$('iQty').value;
+  if(!n||q===''||+q<0||!Number.isInteger(+q))return showToast('Enter a product and a whole number of pieces');
+  const r={owner:shared?state.account.supabaseId:'local',company:state.account?state.account.company:'Demo factory',product_name:n,qty:+q};
+  if(shared){const {error}=await abxSb.from('inventory').upsert(r);if(error)return showToast(error.message);}
+  upsert(r);if(!shared)put('abx_inv',inv);drawInv();
+};
+window.addEventListener('storage',e=>{if(e.key==='abx_inv'&&!shared){get('abx_inv',[]).forEach(upsert);drawInv();}});
+load().then(()=>{if(shared)abxSb.channel('inv').on('postgres_changes',{event:'*',schema:'public',table:'inventory'},m=>{if(m.new.product_name){upsert(m.new);drawInv();}}).subscribe();});
+
+window.abxTools=()=>{const s=$('scProd').value;$('scProd').innerHTML=products().map((o,i)=>`<option value="${i}">${esc(o.x.name)}</option>`).join('');if(s)$('scProd').value=s;caption();match();recycle();drawKol();drawInv();};
+})();
+
 </script>
 </body>
 </html>
