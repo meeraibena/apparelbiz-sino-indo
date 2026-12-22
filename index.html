@@ -1,0 +1,3051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApparelBiz | Sino-Indo Apparel Matcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #fbf8f4;
+      --bg-surface: #ffffff;
+      --bg-muted: #f5efe6;
+      --bg-warm-tint: #fcf6ee;
+      --text-primary: #1f1916;
+      --text-secondary: #5c524b;
+      --text-muted: #8a7f77;
+      --accent-crimson: #9e2a2b;
+      --accent-crimson-hover: #7f1f20;
+      --accent-gold: #c68b2c;
+      --accent-gold-bg: #fdf5e6;
+      --accent-emerald: #1b6b4a;
+      --accent-emerald-bg: #ebf7f1;
+      --accent-indigo: #2c4a70;
+      --accent-indigo-bg: #eef3f9;
+      --border-light: #e7dfd4;
+      --border-strong: #d4c8b8;
+      --shadow-sm: 0 2px 8px rgba(31, 25, 22, 0.05);
+      --shadow-lg: 0 16px 40px rgba(31, 25, 22, 0.14);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-pill: 999px;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-sans); background-color: var(--bg-page); color: var(--text-primary); line-height: 1.5; }
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; }
+
+    .top-header { background: var(--bg-surface); border-bottom: 1px solid var(--border-light); position: sticky; top: 0; z-index: 40; }
+    .header-inner { max-width: 1240px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand-block { cursor: pointer; }
+    .brand-title { font-family: var(--font-serif); font-size: 20px; font-weight: 700; color: var(--text-primary); }
+    .brand-title span { color: var(--accent-crimson); }
+    .brand-sub { font-size: 11px; color: var(--text-muted); display: block; margin-top: -3px; }
+
+    .nav-tabs { display: flex; align-items: center; gap: 6px; background: var(--bg-muted); padding: 4px; border-radius: var(--radius-pill); flex-wrap: wrap; }
+    .nav-tab { border: none; background: transparent; color: var(--text-secondary); font-size: 13px; font-weight: 500; padding: 7px 14px; border-radius: var(--radius-pill); }
+    .nav-tab.active { background: var(--bg-surface); color: var(--accent-crimson); font-weight: 600; box-shadow: var(--shadow-sm); }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .lang-switcher { display: inline-flex; align-items: center; border: 1px solid var(--border-strong); border-radius: var(--radius-pill); overflow: hidden; background: var(--bg-muted); padding: 2px; gap: 2px; }
+    .lang-btn { border: none; background: transparent; color: var(--text-secondary); font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: var(--radius-pill); transition: all 0.15s ease; }
+    .lang-btn.active { background: var(--accent-crimson); color: #fff; }
+
+    .header-btn { border: 1px solid var(--border-light); background: var(--bg-surface); color: var(--text-primary); padding: 7px 12px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; }
+    .header-btn.primary { background: var(--accent-crimson); border-color: var(--accent-crimson); color: #fff; }
+    .badge-count { background: var(--accent-gold-bg); color: #8a5c12; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: var(--radius-pill); }
+
+    .account-strip { background: var(--bg-warm-tint); border-bottom: 1px solid var(--border-light); font-size: 12.5px; }
+    .account-strip-inner { max-width: 1240px; margin: 0 auto; padding: 8px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .role-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: var(--radius-pill); font-weight: 600; font-size: 12px; }
+    .role-pill.importer { background: var(--accent-indigo-bg); color: var(--accent-indigo); }
+    .role-pill.manufacturer { background: var(--accent-emerald-bg); color: var(--accent-emerald); }
+    .role-pill.guest { background: var(--bg-muted); color: var(--text-secondary); }
+    .perspective-switcher { display: inline-flex; align-items: center; gap: 6px; background: var(--bg-surface); border: 1px solid var(--border-light); padding: 3px; border-radius: var(--radius-pill); }
+    .persp-btn { border: none; background: transparent; padding: 4px 10px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+    .persp-btn.active { background: var(--text-primary); color: #fff; }
+
+    .main-wrap { max-width: 1240px; margin: 0 auto; padding: 24px; }
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    .espresso-hero-card { background: linear-gradient(135deg, #2d140c 0%, #3b190f 55%, #241009 100%); color: #fff8f0; border: 1px solid #4d2518; border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-lg); margin-bottom: 24px; }
+    .hero-brand-showcase { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; margin-bottom: 18px; }
+    @media (max-width: 900px) { .hero-brand-showcase { grid-template-columns: 1fr; } }
+    .espresso-eyebrow { display: inline-flex; align-items: center; gap: 7px; background: rgba(255, 248, 240, 0.08); border: 1px solid rgba(246, 213, 148, 0.28); color: #f4d39c; font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: var(--radius-pill); margin-bottom: 16px; }
+    .espresso-title { font-family: var(--font-serif); font-size: clamp(30px, 4.2vw, 46px); line-height: 1.08; color: #ffffff; margin-bottom: 16px; }
+    .espresso-subtitle { font-size: 15px; line-height: 1.6; color: #e6d8cb; margin-bottom: 22px; }
+    .espresso-btn-outline { background: rgba(255, 255, 255, 0.06); color: #fff8f0; border: 1px solid rgba(255, 248, 240, 0.28); padding: 12px 20px; border-radius: var(--radius-md); font-size: 14px; font-weight: 600; }
+
+    .track-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 20px; }
+    .track-card { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 248, 240, 0.16); border-radius: var(--radius-md); padding: 14px 16px; text-align: left; color: #fff8f0; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .track-kicker { font-size: 10.5px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: #e3be85; margin-bottom: 3px; }
+    .track-heading { font-size: 15px; font-weight: 700; color: #ffffff; margin-bottom: 2px; }
+    .track-sub { font-size: 12px; color: #d6c5b7; }
+
+    .hero-collage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .collage-tile { position: relative; border-radius: var(--radius-md); overflow: hidden; min-height: 170px; border: 1px solid rgba(255, 248, 240, 0.18); background: #1e130e; }
+    .collage-tile.wide { grid-column: span 2; min-height: 185px; }
+    .collage-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .collage-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(20, 10, 6, 0.86) 0%, rgba(20, 10, 6, 0.12) 65%); display: flex; flex-direction: column; justify-content: flex-end; padding: 14px; color: #fff; }
+    .collage-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: #f3d299; margin-bottom: 2px; }
+    .collage-title { font-size: 14px; font-weight: 700; line-height: 1.25; }
+    .collage-pill { position: absolute; right: 12px; bottom: 14px; background: #1b6b4a; color: #e8fff4; border: 1px solid #48b886; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: var(--radius-pill); }
+
+    .hero-search-bar { display: flex; gap: 10px; max-width: 780px; flex-wrap: wrap; }
+    .search-input-wrap { flex: 1; min-width: 260px; position: relative; display: flex; align-items: center; }
+    .search-input { width: 100%; padding: 13px 16px 13px 40px; border: 1.5px solid var(--border-strong); border-radius: var(--radius-md); font-size: 14.5px; background: var(--bg-page); color: var(--text-primary); }
+    .search-icon { position: absolute; left: 14px; color: var(--text-muted); font-size: 15px; pointer-events: none; }
+
+    .btn-primary-crimson { background: var(--accent-crimson); color: #fff; border: none; padding: 12px 22px; border-radius: var(--radius-md); font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-secondary-outline { background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-strong); padding: 11px 18px; border-radius: var(--radius-md); font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+
+    .two-col-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+    .panel-card { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-sm); }
+    .panel-title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+    .panel-title { font-family: var(--font-serif); font-size: 20px; font-weight: 700; }
+
+    .auth-mode-switch { display: inline-flex; background: var(--bg-muted); padding: 3px; border-radius: var(--radius-pill); }
+    .auth-mode-btn { border: none; background: transparent; padding: 5px 12px; border-radius: var(--radius-pill); font-size: 12.5px; font-weight: 600; color: var(--text-secondary); }
+    .auth-mode-btn.active { background: var(--bg-surface); color: var(--text-primary); box-shadow: var(--shadow-sm); }
+
+    .form-group { margin-bottom: 14px; }
+    .form-label { display: block; font-size: 12.5px; font-weight: 600; color: var(--text-primary); margin-bottom: 5px; }
+    .form-input, .form-select { width: 100%; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); font-size: 14px; background: var(--bg-surface); color: var(--text-primary); }
+
+    .role-selector-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .role-option { border: 1.5px solid var(--border-light); border-radius: var(--radius-md); padding: 12px; cursor: pointer; background: var(--bg-page); }
+    .role-option.selected { border-color: var(--accent-crimson); background: var(--bg-warm-tint); }
+    .role-option-title { font-weight: 700; font-size: 13.5px; margin-bottom: 3px; }
+    .role-option-sub { font-size: 12px; color: var(--text-secondary); }
+
+    .filter-panel { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 20px; box-shadow: var(--shadow-sm); }
+    .filter-top-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .pill-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .cat-pill { border: 1px solid var(--border-light); background: var(--bg-page); color: var(--text-secondary); padding: 6px 13px; border-radius: var(--radius-pill); font-size: 12.5px; font-weight: 500; }
+    .cat-pill.active { background: var(--text-primary); border-color: var(--text-primary); color: #fff; }
+
+    .sliders-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; padding-top: 12px; border-top: 1px solid var(--border-light); }
+    .slider-box label { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; margin-bottom: 6px; }
+    .slider-box input[type="range"] { width: 100%; accent-color: var(--accent-crimson); }
+
+    .results-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .results-title { font-family: var(--font-serif); font-size: 20px; font-weight: 700; }
+    .partner-list { display: flex; flex-direction: column; gap: 16px; }
+    .partner-card { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 20px; display: grid; grid-template-columns: 220px 1fr 220px; gap: 20px; box-shadow: var(--shadow-sm); }
+    @media (max-width: 920px) { .partner-card { grid-template-columns: 1fr; } }
+
+    .partner-visual { position: relative; border-radius: var(--radius-md); overflow: hidden; min-height: 170px; background: var(--bg-muted); }
+    .partner-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .visual-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(24, 18, 15, 0.84) 0%, rgba(24, 18, 15, 0.1) 60%); display: flex; flex-direction: column; justify-content: flex-end; padding: 12px; color: #fff; }
+    .visual-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #f6d594; margin-bottom: 2px; }
+    .visual-caption { font-size: 12px; line-height: 1.35; color: #f3ece4; }
+
+    .partner-body { display: flex; flex-direction: column; gap: 8px; }
+    .partner-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .rank-badge { font-family: var(--font-serif); font-weight: 700; font-size: 15px; color: var(--accent-crimson); }
+    .partner-name { font-size: 18px; font-weight: 700; color: var(--text-primary); }
+
+    .trust-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: var(--radius-pill); }
+    .trust-tier-platinum { background: #1f2937; color: #f9fafb; border: 1px solid #d4af37; }
+    .trust-tier-gold { background: var(--accent-gold-bg); color: #8a5c12; border: 1px solid #e6c687; }
+    .trust-tier-standard { background: var(--accent-indigo-bg); color: var(--accent-indigo); border: 1px solid #c6d7eb; }
+    .halal-badge { display: inline-flex; align-items: center; gap: 4px; background: #e6f6ee; color: #12613b; border: 1px solid #9ad3b6; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: var(--radius-pill); }
+    .haram-alert-badge { display: inline-flex; align-items: center; gap: 4px; background: #fdecec; color: #9e2a2b; border: 1px solid #f2b8b8; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: var(--radius-pill); }
+    .rating-row { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--text-primary); background: var(--bg-page); border: 1px solid var(--border-light); padding: 3px 9px; border-radius: var(--radius-pill); }
+    .rating-stars { color: #d4891c; letter-spacing: 0.5px; font-weight: 700; }
+    .verified-badge { display: inline-flex; align-items: center; gap: 4px; background: var(--accent-emerald-bg); color: var(--accent-emerald); font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: var(--radius-pill); }
+
+    .follow-btn { border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary); padding: 4px 11px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 600; }
+    .follow-btn.following { background: var(--accent-indigo-bg); border-color: var(--accent-indigo); color: var(--accent-indigo); }
+    .follow-btn.mutual { background: var(--accent-emerald-bg); border-color: var(--accent-emerald); color: var(--accent-emerald); }
+
+    .partner-meta { font-size: 13px; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .contact-highlight { color: var(--accent-crimson); font-weight: 600; }
+    .spec-line { font-size: 13px; color: var(--text-primary); }
+    .climate-line { font-size: 12.5px; color: var(--text-secondary); }
+    .product-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .product-chip { border: 1px solid var(--border-strong); background: var(--bg-warm-tint); color: var(--text-primary); padding: 5px 10px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 600; }
+
+    .partner-aside { border-left: 1px solid var(--border-light); padding-left: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    @media (max-width: 920px) { .partner-aside { border-left: none; border-top: 1px solid var(--border-light); padding-left: 0; padding-top: 14px; } }
+    .match-score-box { background: var(--bg-warm-tint); border: 1px solid #ecd9be; border-radius: var(--radius-md); padding: 10px 12px; text-align: center; }
+    .match-pct { font-family: var(--font-serif); font-size: 26px; font-weight: 700; color: var(--accent-crimson); line-height: 1.1; }
+    .match-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--text-secondary); text-transform: uppercase; }
+    .commercial-stats { font-size: 12.5px; color: var(--text-secondary); display: flex; flex-direction: column; gap: 4px; }
+    .aside-actions { display: flex; flex-direction: column; gap: 7px; }
+    .aside-secondary-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .btn-outline-sm { border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary); padding: 7px 8px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 600; text-align: center; }
+    .btn-outline-sm.active { background: var(--accent-gold-bg); border-color: var(--accent-gold); color: #8a5c12; }
+
+    .compare-table-wrap { overflow-x: auto; background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-lg); margin-bottom: 24px; }
+    .compare-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .compare-table th, .compare-table td { padding: 12px 16px; border-bottom: 1px solid var(--border-light); text-align: left; vertical-align: top; }
+    .compare-table th { background: var(--bg-muted); font-weight: 700; width: 180px; color: var(--text-secondary); }
+    .inquiry-row { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
+    .inq-id { font-family: monospace; font-size: 12px; background: var(--bg-muted); padding: 2px 7px; border-radius: 4px; }
+    .status-pill { display: inline-block; padding: 3px 10px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 600; background: var(--accent-gold-bg); color: #8a5c12; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(24, 18, 15, 0.56); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 60; }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: var(--bg-surface); border-radius: var(--radius-lg); max-width: 720px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px; box-shadow: var(--shadow-lg); border: 1px solid var(--border-light); }
+    .modal-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border-light); margin-bottom: 16px; }
+    .modal-title { font-family: var(--font-serif); font-size: 22px; font-weight: 700; }
+    .close-btn { border: 1px solid var(--border-light); background: var(--bg-page); width: 32px; height: 32px; border-radius: 50%; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; }
+    .modal-tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--border-light); padding-bottom: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+    .modal-tab { border: 1px solid var(--border-light); background: var(--bg-page); padding: 6px 13px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+    .modal-tab.active { background: var(--accent-crimson); border-color: var(--accent-crimson); color: #fff; }
+    .spec-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .spec-box { background: var(--bg-page); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 12px; }
+    .spec-box-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 3px; }
+    .spec-box-val { font-size: 13.5px; font-weight: 600; color: var(--text-primary); }
+
+    .chat-layout { display: grid; grid-template-columns: 220px 1fr; gap: 16px; }
+    @media (max-width: 680px) { .chat-layout { grid-template-columns: 1fr; } }
+    .chat-sidebar { border-right: 1px solid var(--border-light); padding-right: 12px; display: flex; flex-direction: column; gap: 6px; }
+    .chat-partner-btn { text-align: left; border: 1px solid var(--border-light); background: var(--bg-page); padding: 9px 11px; border-radius: var(--radius-md); font-size: 12.5px; }
+    .chat-partner-btn.active { border-color: var(--accent-crimson); background: var(--bg-warm-tint); font-weight: 600; }
+    .chat-feed { height: 290px; overflow-y: auto; background: var(--bg-page); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 12px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
+    .msg-bubble { max-width: 82%; padding: 9px 13px; border-radius: 12px; font-size: 13.5px; }
+    .msg-bubble.incoming { align-self: flex-start; background: var(--bg-surface); border: 1px solid var(--border-light); }
+    .msg-bubble.outgoing { align-self: flex-end; background: var(--accent-crimson); color: #fff; }
+    .msg-meta { font-size: 11px; opacity: 0.78; margin-top: 3px; }
+    .dm-status-banner { background: var(--accent-gold-bg); border: 1px solid #ebd1a3; color: #7c520d; padding: 8px 12px; border-radius: var(--radius-sm); font-size: 12.5px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .dm-status-banner.mutual { background: var(--accent-emerald-bg); border-color: #b7dfc9; color: var(--accent-emerald); }
+    .chat-input-row { display: flex; gap: 8px; }
+
+    .toast { position: fixed; bottom: 22px; right: 22px; background: var(--text-primary); color: #fff; padding: 11px 18px; border-radius: var(--radius-md); font-size: 13.5px; box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.2s ease; z-index: 90; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  
+    /* Halal Screening Styles */
+    .halal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-left: 6px;
+    }
+    .halal-badge.halal {
+      background: #e6f4f0;
+      color: #0f5c4d;
+      border: 1px solid #0f5c4d;
+    }
+    .halal-badge.haram {
+      background: #e11d48;
+      color: #ffffff;
+      border: 1px solid #9f1239;
+    }
+    .halal-badge.needs_review {
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid #d97706;
+    }
+    .listing-card-haram, .is-haram, .partner-card.is-haram {
+      background: #fff1f2 !important;
+      border: 2px solid #e11d48 !important;
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.14) !important;
+    }
+    .halal-reasons {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-size: 0.8rem;
+      color: #9f1239;
+    }
+    .halal-preview-box {
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+      border: 1px solid #dde2e9;
+      background: #e6f4f0;
+      color: #0f5c4d;
+    }
+    .halal-preview-box.haram {
+      background: #fff1f2;
+      border-color: #e11d48;
+      color: #9f1239;
+    }
+    .halal-preview-box.needs_review {
+      background: #fffbeb;
+      border-color: #d97706;
+      color: #92400e;
+    }
+
+  
+    /* Non-Halal / Halal Status Awareness Styles */
+    .halal-status-banner {
+      margin-top: 6px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .halal-status-banner.non_halal,
+    .halal-status-banner.haram {
+      background: #ffe4e6;
+      border: 1.5px solid #e11d48;
+      color: #881337;
+    }
+    .halal-status-banner.needs_review {
+      background: #fef3c7;
+      border: 1.5px solid #d97706;
+      color: #78350f;
+    }
+    .halal-status-banner.halal {
+      background: #dcfce7;
+      border: 1.5px solid #15803d;
+      color: #14532d;
+    }
+    .product-chip.is-non-halal {
+      background: #ffe4e6 !important;
+      border-color: #e11d48 !important;
+      color: #881337 !important;
+    }
+    .product-chip.is-needs-review {
+      background: #fef3c7 !important;
+      border-color: #d97706 !important;
+      color: #78350f !important;
+    }
+    .partner-card.has-non-halal,
+    .listing-card-haram.is-non-halal,
+    .inquiry-row.is-non-halal {
+      background: #fff1f2 !important;
+      border: 2px solid #e11d48 !important;
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.16) !important;
+    }
+    .halal-filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .halal-filter-pill {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .halal-filter-pill.active {
+      background: var(--accent-crimson);
+      border-color: var(--accent-crimson);
+      color: #fff;
+    }
+
+  </style>
+</head>
+<body>
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-block" onclick="navigateTo('landing')">
+        <div>
+          <div class="brand-title">Apparel<span>Biz</span></div>
+          <span class="brand-sub" id="brandSubText">Sino-Indo Apparel Matcher</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Main Navigation">
+        <button class="nav-tab active" data-view="landing" onclick="navigateTo('landing')">Overview</button>
+        <button class="nav-tab" data-view="account" onclick="navigateTo('account')">1 Account &amp; Profile</button>
+        <button class="nav-tab" data-view="discovery" onclick="navigateTo('discovery')">2 Match &amp; Discovery</button>
+        <button class="nav-tab" data-view="shortlist" onclick="navigateTo('shortlist')">3 Shortlist &amp; Tracker</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switcher" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" onclick="setLanguage('zh')">中文</button>
+          <button type="button" class="lang-btn" data-lang="id" onclick="setLanguage('id')">ID</button>
+        </div>
+        <span class="verified-badge" id="backendSyncBadge">Checking Server...</span>
+        <button class="header-btn" onclick="openChatModal()">
+          <span>💬</span>
+          <span id="headerMsgLabel">Messages</span>
+          <span class="badge-count" id="msgBadgeCount">0</span>
+        </button>
+        <button class="header-btn primary" id="headerAuthBtn" onclick="navigateTo('account')">
+          <span id="headerAuthText">Create Account / Sign In</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="account-strip">
+    <div class="account-strip-inner">
+      <div id="accountStatusDisplay">
+        <span class="role-pill guest">Guest Mode</span>
+        <span style="color: var(--text-secondary); margin-left: 6px;">
+          Browsing freely. Register or sign in to lock your role, follow companies, and send inquiries.
+        </span>
+      </div>
+      <div id="guestPerspectiveWrap" style="display: flex; align-items: center; gap: 8px;">
+        <span id="viewingAsLabel" style="color: var(--text-muted); font-size: 12px;">Viewing catalog as:</span>
+        <div class="perspective-switcher">
+          <button class="persp-btn active" id="perspImporterBtn" onclick="setGuestPerspective('importer')">Indonesian Importer</button>
+          <button class="persp-btn" id="perspManufacturerBtn" onclick="setGuestPerspective('manufacturer')">Chinese Manufacturer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="main-wrap">
+    <section id="view-landing" class="view-section active">
+      <div class="espresso-hero-card">
+        <div class="hero-brand-showcase">
+          <div>
+            <div class="espresso-eyebrow" id="heroEyebrowText">♡ Cross-Border B2B Apparel Intelligence</div>
+            <h1 class="espresso-title" id="heroTitleText">Bridging Cultures in the Apparel Industry</h1>
+            <p class="espresso-subtitle" id="heroSubtitleText">
+              AI-powered matchmaking connecting verified Chinese apparel factories (Guangzhou, Keqiao, Shenzhen, Yiwu) with Indonesian wholesale buyers (Tanah Abang, Bandung, Surabaya) through cultural fit, tropical fabric specs, and transparent MOQs.
+            </p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+              <button type="button" class="btn-primary-crimson" id="heroCreateAccBtn" onclick="navigateTo('account')">Create Account →</button>
+              <button type="button" class="espresso-btn-outline" id="heroBrowseBtn" onclick="navigateTo('discovery')">Browse Catalog &amp; Matches</button>
+            </div>
+            <div class="track-cards-grid">
+              <button type="button" class="track-card" onclick="selectRegisterRole('importer'); setAuthMode('register'); navigateTo('account');">
+                <div>
+                  <div class="track-kicker" id="trackImpKicker">ID Wholesaler &amp; Importer Track</div>
+                  <div class="track-heading" id="trackImpHeading">Register as Importer / Buyer</div>
+                  <div class="track-sub">Tanah Abang • Bandung • Solo • Surabaya</div>
+                </div>
+                <span>›</span>
+              </button>
+              <button type="button" class="track-card" onclick="selectRegisterRole('manufacturer'); setAuthMode('register'); navigateTo('account');">
+                <div>
+                  <div class="track-kicker" id="trackMfgKicker">CN Supplier Track</div>
+                  <div class="track-heading" id="trackMfgHeading">Register as Manufacturer</div>
+                  <div class="track-sub">Guangzhou • Keqiao • Shenzhen • Yiwu</div>
+                </div>
+                <span>›</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="hero-collage-grid">
+              <div class="collage-tile wide">
+                <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=900&q=80" alt="Guangzhou Silk Looms and Tanah Abang Showrooms" />
+                <div class="collage-overlay">
+                  <div class="collage-title" id="collageTitle1">Guangzhou Silk Looms ↔ Tanah Abang Showrooms</div>
+                </div>
+                <span class="collage-pill" id="collagePill1">Verified Corridor</span>
+              </div>
+              <div class="collage-tile">
+                <img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=800&q=80" alt="Batik and Modest Cuts" />
+                <div class="collage-overlay">
+                  <div class="collage-tag" id="collageTag2">ID Nusantara Heritage</div>
+                  <div class="collage-title" id="collageTitle2">Batik &amp; Modest Cuts</div>
+                </div>
+              </div>
+              <div class="collage-tile">
+                <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80" alt="Keqiao and Guangzhou Mills" />
+                <div class="collage-overlay">
+                  <div class="collage-tag" id="collageTag3">CN Silk Road Craft</div>
+                  <div class="collage-title" id="collageTitle3">Keqiao &amp; Guangzhou Mills</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-search-bar">
+          <div class="search-input-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="landingSearchInput" placeholder="Search modest abayas, 150 GSM rayon, Tanah Abang buyers..." onkeydown="if(event.key==='Enter') triggerLandingSearch()" />
+          </div>
+          <button class="btn-primary-crimson" id="heroExploreBtn" onclick="triggerLandingSearch()">Explore Matches →</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-account" class="view-section">
+      <div id="signedInAccountView" style="display:none;margin-bottom:20px;">
+        <div class="two-col-grid">
+          <div class="panel-card">
+            <div class="panel-title-row">
+              <div class="panel-title" id="acctMgmtTitle">Account &amp; Profile Management</div>
+              <span class="verified-badge" id="mgmtTradeIdBadge">Trade ID</span>
+            </div>
+            <div class="spec-grid-2">
+              <div class="spec-box">
+                <div class="spec-box-label" id="mgmtRoleLabel">Account Role (Locked)</div>
+                <div class="spec-box-val" id="mgmtRoleText">—</div>
+              </div>
+              <div class="spec-box">
+                <div class="spec-box-label" id="mgmtEmailLabel">Login Email</div>
+                <div class="spec-box-val" id="mgmtEmailText">—</div>
+              </div>
+            </div>
+            <form onsubmit="handleUpdateAccountProfile(event)">
+              <div class="form-group">
+                <label class="form-label" id="mgmtCompanyLabel" for="mgmtCompanyInput">Company / Factory Name</label>
+                <input type="text" class="form-input" id="mgmtCompanyInput" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" id="mgmtCityLabel" for="mgmtCityInput">City &amp; Trade Hub</label>
+                <input type="text" class="form-input" id="mgmtCityInput" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" id="mgmtFocusLabel" for="mgmtFocusInput">Primary Apparel Focus</label>
+                <input type="text" class="form-input" id="mgmtFocusInput" />
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="submit" class="btn-primary-crimson" id="saveProfileBtn">Save Profile Changes</button>
+                <button type="button" class="btn-secondary-outline" id="openDiscoveryBtn" onclick="navigateTo('discovery')">Open Discovery →</button>
+                <button type="button" class="btn-outline-sm" id="signOutBtn" onclick="signOutAccount()">Sign Out</button>
+              </div>
+            </form>
+          </div>
+          <div class="panel-card">
+            <div class="panel-title-row">
+              <div class="panel-title" id="demoAccountsPanelTitle">Demo &amp; Registered Accounts</div>
+              <span class="verified-badge" id="accountsSyncLabel">Synced</span>
+            </div>
+            <div id="savedAccountsList"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="guestAuthView" class="two-col-grid">
+        <div class="panel-card">
+          <div class="panel-title-row">
+            <div class="panel-title" id="authPanelTitle">Create Business Account</div>
+            <div class="auth-mode-switch">
+              <button type="button" class="auth-mode-btn active" id="modeRegisterBtn" onclick="setAuthMode('register')">Register</button>
+              <button type="button" class="auth-mode-btn" id="modeSignInBtn" onclick="setAuthMode('signin')">Sign In</button>
+            </div>
+          </div>
+          <form onsubmit="handleAccountSubmit(event)">
+            <div id="registerFields">
+              <div class="form-group">
+                <label class="form-label" id="selectRoleLabel">1. Select Your Trade Role</label>
+                <div class="role-selector-grid">
+                  <div class="role-option selected" id="roleOptImporter" onclick="selectRegisterRole('importer')">
+                    <div class="role-option-title" id="roleOptImporterTitle">Indonesian Importer</div>
+                    <div class="role-option-sub" id="roleOptImporterSub">Source factories &amp; wholesale apparel</div>
+                  </div>
+                  <div class="role-option" id="roleOptManufacturer" onclick="selectRegisterRole('manufacturer')">
+                    <div class="role-option-title" id="roleOptManufacturerTitle">Chinese Manufacturer</div>
+                    <div class="role-option-sub" id="roleOptManufacturerSub">Connect with Indonesian buyers</div>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" id="regCompanyLabel" for="regCompanyInput">Company / Factory Name *</label>
+                <input type="text" class="form-input" id="regCompanyInput" placeholder="e.g. PT Nusantara Modest Apparel" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" id="regCityLabel" for="regCityInput">City &amp; Trade Hub *</label>
+                <input type="text" class="form-input" id="regCityInput" placeholder="e.g. Tanah Abang, Jakarta / Guangzhou" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" id="regFocusLabel" for="regFocusInput">Primary Apparel Focus</label>
+                <select class="form-select" id="regFocusInput">
+                  <option value="Modest Wear & Abayas">Modest Wear &amp; Abayas</option>
+                  <option value="Ramadan / Lebaran Capsule">Ramadan / Lebaran Capsule</option>
+                  <option value="Breathable Casuals">Breathable Casuals</option>
+                  <option value="Streetwear & Oversized">Streetwear &amp; Oversized</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" id="authEmailLabel" for="authEmailInput">Business Email *</label>
+              <input type="email" class="form-input" id="authEmailInput" placeholder="name@company.com" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" id="authPasswordLabel" for="authPasswordInput">Password *</label>
+              <input type="password" class="form-input" id="authPasswordInput" placeholder="Minimum 6 characters" required />
+            </div>
+            <div id="authErrorMsg" style="color: var(--accent-crimson); font-size: 13px; margin-bottom: 10px; display: none;"></div>
+            <button type="submit" class="btn-primary-crimson" id="authSubmitBtn" style="width:100%;justify-content:center;">Complete Registration →</button>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title-row">
+            <div class="panel-title" id="builtInDemoTitle">Built-In Demo Accounts</div>
+            <span class="verified-badge">Password: demo1234</span>
+          </div>
+          <p id="builtInDemoDesc" style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">
+            Test cross-account messaging and listings using any of the pre-seeded factory or buyer accounts:
+          </p>
+          <div class="spec-box" style="margin-bottom:8px;">
+            <div class="spec-box-label" id="demoMfgLabel">Chinese Manufacturer</div>
+            <div class="spec-box-val">factory@lingnan-apparel.cn (demo1234)</div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-box-label" id="demoImpLabel">Indonesian Wholesaler</div>
+            <div class="spec-box-val">buyer@surya-wholesale.id (demo1234)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-discovery" class="view-section">
+      <div class="filter-panel">
+        <div class="filter-top-row">
+          <div class="search-input-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="discoverySearchInput" placeholder="Filter by fabric, GSM, city, company, or product..." oninput="renderPartners()" />
+          </div>
+          <button class="btn-secondary-outline" id="resetFiltersBtn" onclick="resetDiscoveryFilters()">Reset Filters</button>
+          <button class="btn-primary-crimson" id="postListingToggleBtn" onclick="togglePostListingPanel()">+ Post Listing / Spec</button>
+        </div>
+
+        <div class="pill-row" id="categoryPills"></div>
+        <div class="halal-filter-bar" id="halalStatusFilterBar">
+          <span style="font-size:12px;font-weight:700;color:var(--text-secondary);">Halal Status:</span>
+          <button type="button" class="halal-filter-pill active" data-hfilter="all" onclick="setHalalFilter('all')">All Listings</button>
+          <button type="button" class="halal-filter-pill" data-hfilter="halal" onclick="setHalalFilter('halal')">Halal Only</button>
+          <button type="button" class="halal-filter-pill" data-hfilter="non_halal" onclick="setHalalFilter('non_halal')">NON-HALAL / HARAM</button>
+          <button type="button" class="halal-filter-pill" data-hfilter="needs_review" onclick="setHalalFilter('needs_review')">Needs Review</button>
+        </div>
+
+        <div class="sliders-grid">
+          <div class="slider-box">
+            <label><span id="maxMoqLabel">Maximum MOQ</span><span id="moqValDisplay">1,000 pcs</span></label>
+            <input type="range" id="moqSlider" min="50" max="1500" step="50" value="1000" oninput="updateFilterLabels(); renderPartners()" />
+          </div>
+          <div class="slider-box">
+            <label><span id="targetPriceLabel">Target Unit Price Cap</span><span id="priceValDisplay">$15.00 / pc</span></label>
+            <input type="range" id="priceSlider" min="2" max="25" step="0.5" value="15" oninput="updateFilterLabels(); renderPartners()" />
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card" id="postListingPanel" style="display:none;margin-bottom:18px;">
+        <div class="panel-title-row">
+          <div class="panel-title" id="postListingPanelTitle">Post New Apparel Product / Buyer Spec</div>
+          <button type="button" class="close-btn" onclick="togglePostListingPanel()">✕</button>
+        </div>
+        <form onsubmit="handleCreateListing(event)">
+          <div class="spec-grid-2">
+            <div class="form-group">
+              <label class="form-label" id="postTitleLabel" for="postTitleInput">Product / Spec Title *</label>
+              <input type="text" class="form-input" id="postTitleInput" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" id="postCatLabel" for="postCategorySelect">Category *</label>
+              <select class="form-select" id="postCategorySelect">
+                <option value="Modest Wear & Abayas">Modest Wear &amp; Abayas</option>
+                <option value="Ramadan / Lebaran Capsule">Ramadan / Lebaran Capsule</option>
+                <option value="Breathable Casuals">Breathable Casuals</option>
+                <option value="Streetwear & Oversized">Streetwear &amp; Oversized</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" id="postPriceLabel" for="postPriceInput">Unit Price (USD) *</label>
+              <input type="number" step="0.05" min="0.5" class="form-input" id="postPriceInput" value="5.20" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" id="postMoqLabel" for="postMoqInput">MOQ (pcs) *</label>
+              <input type="number" min="10" class="form-input" id="postMoqInput" value="150" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" id="postFabricLabel" for="postFabricInput">Fabric &amp; GSM Spec *</label>
+              <input type="text" class="form-input" id="postFabricInput" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" id="postSizesLabel" for="postSizesInput">Sizes &amp; Colors *</label>
+              <input type="text" class="form-input" id="postSizesInput" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" id="postPhotoLabel" for="postPhotoUrlInput">Product Photo URL (Optional)</label>
+            <input type="url" class="form-input" id="postPhotoUrlInput" placeholder="https://..." />
+          </div>
+          <div class="form-group">
+            <label class="form-label" id="postNotesLabel" for="postNotesInput">Climate &amp; Sourcing Notes *</label>
+            <input type="text" class="form-input" id="postNotesInput" required />
+          </div>
+          
+          <div class="spec-grid-2" style="margin-bottom:8px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="postHalalDeclarationSelect">Halal / Compliance Declaration</label>
+              <select class="form-select" id="postHalalDeclarationSelect">
+                <option value="auto">Auto-Screen (Recommended)</option>
+                <option value="halal">Declare Halal / Certified</option>
+                <option value="non_halal">Declare NON-HALAL / HARAM</option>
+                <option value="needs_review">Mark as Needs Review</option>
+              </select>
+            </div>
+            <div class="form-group" style="display:flex;align-items:center;gap:8px;margin-bottom:0;padding-top:20px;">
+              <input type="checkbox" id="postHalalCertInput" />
+              <label for="postHalalCertInput" style="margin:0;font-weight:500;">Seller declares Halal / compliant sourcing</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="form-label">Syar'i features (manufacturers)</div>
+            <label style="display:block;"><input type="checkbox" id="mdLoose"> Loose cut</label>
+            <label style="display:block;"><input type="checkbox" id="mdCover"> Full coverage</label>
+            <label style="display:block;"><input type="checkbox" id="mdKhimar"> Includes khimar</label>
+            <label class="form-label" for="mdOpacity">Tested opacity (%)</label>
+            <input class="form-input" type="number" id="mdOpacity" min="0" max="100" step="0.1">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="postIngredientsInput">Materials &amp; ingredients *</label>
+            <textarea class="form-input" id="postIngredientsInput" rows="3" required placeholder="List everything, separated by commas: cotton, spandex, reactive dye, softener, horn buttons, leather patch"></textarea>
+            <div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">Include dyes, finishes, glue, lining and accessories. For doubtful items, we ask where they come from.</div>
+            <div id="ingredientResults" aria-live="polite"></div>
+          </div>
+          <div id="postHalalPreview" class="halal-preview-box needs_review">
+            Enter product title, fabric, or notes to preview automated Halal screening.
+          </div>
+          <button type="submit" class="btn-primary-crimson" id="publishListingBtn">Publish Listing</button>
+        </form>
+      </div>
+
+      <div class="panel-card" id="myPostedListingsPanel" style="display:none;margin-bottom:18px;">
+        <div class="panel-title-row">
+          <div class="panel-title" id="myPostedListingsHeading">My Listed Products</div>
+        </div>
+        <div id="myPostedListingsContainer"></div>
+      </div>
+
+      
+      <div class="filter-panel" id="frameworkCompliancePanel" style="border-left: 4px solid var(--accent-emerald);">
+        <div class="panel-title-row" style="margin-bottom:10px;">
+          <div style="font-weight:700;font-size:15px;">Integrated Framework Filters (Syar'i • Halal • Eco • AQL 2.5 • 3PL)</div>
+          <span class="verified-badge">Framework v4 Active</span>
+        </div>
+        <div class="spec-grid-2" style="margin-bottom:10px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="fwModestyProfile">Modesty / Syar'i Profile</label>
+            <select class="form-select" id="fwModestyProfile" onchange="window.ApparelBizFramework && window.ApparelBizFramework.runFrameworkQuickCheck()">
+              <option value="syari-loose">Syar'i Loose-Fitting</option>
+              <option value="standard-modest">Standard Modest</option>
+              <option value="khimar-set">Khimar / Full Coverage Set</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="fwMoqTier">Factory MOQ Tier</label>
+            <select class="form-select" id="fwMoqTier" onchange="window.ApparelBizFramework && window.ApparelBizFramework.runFrameworkQuickCheck()">
+              <option value="50-100">50–100 pcs (Small Batch)</option>
+              <option value="~200">~200 pcs (Standard)</option>
+              <option value=">=300" selected>≥300 pcs (Bulk)</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="fwCustomsLane">Cross-Border SLA &amp; 3PL Lane</label>
+            <select class="form-select" id="fwCustomsLane" onchange="window.ApparelBizFramework && window.ApparelBizFramework.runFrameworkQuickCheck()">
+              <option value="cn-id-sea-lcl">CN→ID Sea LCL (FOB/CIF)</option>
+              <option value="cn-id-air-express">CN→ID Air Express (1–15d sample)</option>
+              <option value="cn-id-bonded-3pl">CN→ID Bonded 3PL Hub</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;">
+            <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;cursor:pointer;">
+              <input type="checkbox" id="fwExcludeHaram" checked onchange="window.ApparelBizFramework && window.ApparelBizFramework.runFrameworkQuickCheck()" />
+              Exclude Haram Materials &amp; Alcohol Dyes
+            </label>
+            <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;cursor:pointer;">
+              <input type="checkbox" id="fwHalalOnly" onchange="window.ApparelBizFramework && window.ApparelBizFramework.runFrameworkQuickCheck()" />
+              Halal-Verified Suppliers Only
+            </label>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:10px;">
+          <label class="form-label" for="fwMaterialScanInput">Haram Material / Dye Exclusion Scanner (Test any fabric or dye)</label>
+          <input type="text" class="form-input" id="fwMaterialScanInput" placeholder="e.g. cotton, alcohol-dye, pigskin, reactive dye..." oninput="window.ApparelBizFramework && window.ApparelBizFramework.runFrameworkQuickCheck()" />
+        </div>
+        <div id="fwQuickResult" style="display:none;font-size:12.5px;background:var(--accent-emerald-bg);color:var(--accent-emerald);padding:8px 12px;border-radius:6px;">
+          Ready — adjust filters above to run Syar'i, Halal, Eco &amp; AQL 2.5 checks.
+        </div>
+      </div>
+
+      <div class="panel-card" style="margin-bottom:18px;">
+        <div class="panel-title">AQL 2.5 Tracker + Opacity Check</div>
+        <div class="spec-grid-2" style="margin:10px 0;">
+          <label class="form-label">Order / batch name<input class="form-input" id="qcName"></label>
+          <label class="form-label">Factory<input class="form-input" id="qcFactory"></label>
+          <label class="form-label">Lot size (pcs, 2–10000)<input class="form-input" type="number" id="qcLot" min="2" max="10000" step="1"></label>
+          <label class="form-label">Major defects found in sample<input class="form-input" type="number" id="qcDefects" min="0" step="1"></label>
+          <label class="form-label">Lowest measured opacity (%)<input class="form-input" type="number" id="qcOpacity" min="0" max="100" step="0.1"></label>
+        </div>
+        <div id="qcPlan" style="font-size:13px;margin-bottom:8px;">Enter the lot size to see how many pieces to inspect.</div>
+        <button type="button" class="btn-primary-crimson" id="qcSave">Save inspection</button>
+        <div id="qcMsg" role="status" style="font-size:13px;margin-top:8px;"></div>
+        <div id="qcLog"></div>
+      </div>
+
+      <div class="results-header">
+        <div class="results-title" id="resultsHeading">Verified Cross-Border Partners</div>
+        <div style="font-size: 13px; color: var(--text-secondary);" id="resultsCountLabel">Showing 0 partners</div>
+      </div>
+
+      <div class="partner-list" id="partnerListContainer"></div>
+    </section>
+
+    <section id="view-shortlist" class="view-section">
+      <div class="panel-card" style="margin-bottom: 20px;">
+        <div class="panel-title-row">
+          <div class="panel-title" id="comparisonPanelTitle">Side-by-Side Partner Comparison</div>
+          <button class="btn-outline-sm" id="clearComparisonBtn" onclick="state.compareIds = []; renderShortlistAndTracker();">Clear Comparison</button>
+        </div>
+        <div id="compareContainer"></div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-title-row">
+          <div class="panel-title" id="trackerPanelTitle">Sample Dispatches &amp; RFQ Inquiry Tracker</div>
+          <span class="verified-badge" id="inquiryTotalBadge">0 Active Records</span>
+        </div>
+        <div id="inquiriesContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="inspectModal" onclick="if(event.target===this) closeInspectModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="inspectModalTitle">Partner Details</div>
+          <div style="font-size: 13px; color: var(--text-secondary);" id="inspectModalSub"></div>
+        </div>
+        <button class="close-btn" onclick="closeInspectModal()">✕</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button class="modal-tab active" data-mtab="products" onclick="switchInspectTab('products')">Product Catalog &amp; Specs</button>
+        <button class="modal-tab" data-mtab="sample" onclick="switchInspectTab('sample')">Sample Dispatch</button>
+        <button class="modal-tab" data-mtab="rfq" onclick="switchInspectTab('rfq')">Submit Bulk RFQ</button>
+      </div>
+
+      <div id="inspectTabProducts">
+        <div id="selectedProductDetail"></div>
+      </div>
+
+      <div id="inspectTabSample" style="display: none;">
+        <form onsubmit="submitSampleRequest(event)">
+          <div class="form-group">
+            <label class="form-label" id="sampleProdLabel" for="sampleProductSelect">Select Product / Spec</label>
+            <select class="form-select" id="sampleProductSelect"></select>
+          </div>
+          <div class="spec-grid-2">
+            <div class="form-group">
+              <label class="form-label" id="sampleQtyLabel" for="sampleQtyInput">Sample Quantity (pcs)</label>
+              <input type="number" class="form-input" id="sampleQtyInput" min="1" max="50" value="3" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" id="sampleCourierLabel" for="sampleCourierSelect">Courier Lane</label>
+              <select class="form-select" id="sampleCourierSelect">
+                <option value="DHL Express Guangzhou → Jakarta (3-4 Days)">DHL Express Guangzhou → Jakarta (3–4 Days)</option>
+                <option value="J&T International Air Cargo (4-6 Days)">J&amp;T International Air Cargo (4–6 Days)</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary-crimson" id="submitSampleBtn">Submit Sample Record →</button>
+        </form>
+      </div>
+
+      <div id="inspectTabRfq" style="display: none;">
+        <form onsubmit="submitBulkRfq(event)">
+          <div class="form-group">
+            <label class="form-label" id="rfqProdLabel" for="rfqProductSelect">Product / Line Item</label>
+            <select class="form-select" id="rfqProductSelect"></select>
+          </div>
+          <div class="spec-grid-2">
+            <div class="form-group">
+              <label class="form-label" id="rfqQtyLabel" for="rfqQtyInput">Order Volume (pcs)</label>
+              <input type="number" class="form-input" id="rfqQtyInput" min="50" value="500" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" id="rfqPriceLabel" for="rfqTargetPriceInput">Target Unit Price (USD)</label>
+              <input type="number" step="0.1" class="form-input" id="rfqTargetPriceInput" value="5.20" required />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary-crimson" id="submitRfqBtn">Send Official RFQ →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="chatModal" onclick="if(event.target===this) closeChatModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="chatModalTitle">Direct Trade Messages</div>
+          <div id="chatModalSub" style="font-size: 12.5px; color: var(--text-secondary);">
+            Follow rules active: up to 3 messages before mutual follow unlocks unlimited thread.
+          </div>
+        </div>
+        <button class="close-btn" onclick="closeChatModal()">✕</button>
+      </div>
+
+      <div class="chat-layout">
+        <div class="chat-sidebar" id="chatPartnerList"></div>
+        <div>
+          <div id="dmRuleBanner" class="dm-status-banner"></div>
+          <div class="chat-feed" id="chatFeedContainer"></div>
+          <form class="chat-input-row" onsubmit="sendChatMessage(event)">
+            <input type="text" class="form-input" id="chatMessageInput" placeholder="Write message regarding MOQ, fabric GSM, or sample..." />
+            <button type="submit" class="btn-primary-crimson" id="chatSendBtn">Send</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastEl"></div>
+
+  <script>
+window.ApparelBizFramework = (() => {
+  const HARAM_TOKENS = [
+    'pigskin', 'porcine', 'hog bristle', 'horsehair',
+    'alcohol-dye', 'alcohol dye', 'ethanol-finish', 'ethanol finish',
+    'carmine', 'cochineal', 'e120', 'shellac', 'gelatin sizing'
+  ];
+
+  function scanTextForHaram(text = '') {
+    const lower = String(text || '').toLowerCase();
+    const hits = HARAM_TOKENS.filter(token => lower.includes(token));
+    return {
+      clean: hits.length === 0,
+      hits
+    };
+  }
+
+  function evaluateConsumerCompliance(item, opts = {}) {
+    const materials = (item.materials || []).map(m => String(m).toLowerCase());
+    const combined = materials.join(' ');
+    const scan = scanTextForHaram(combined);
+    const halalVerified = Boolean(item.halalCertId) && scan.clean;
+
+    const modestyScore =
+      (item.looseCut ? 40 : 15) +
+      (item.fullCoverage ? 35 : 10) +
+      (opts.profile === 'syari-loose' && item.syariCompliant ? 25 : 15);
+
+    const ecoScore = Math.min(
+      100,
+      (item.biodegradable ? 35 : 0) +
+        (item.recycledContentPct ? Math.min(35, Number(item.recycledContentPct) * 0.5) : 0) +
+        (item.recyclingProgram ? 30 : 0)
+    );
+
+    return {
+      halalVerified,
+      haramExcluded: scan.clean,
+      haramHits: scan.hits,
+      modestyScore: Math.min(100, modestyScore),
+      ecoScore
+    };
+  }
+
+  function computeTrustBreakdown(supplier = {}) {
+    const orderCount = Number(supplier.completedOrders ?? supplier.orderHistoryCount ?? 0);
+    const tenureMonths = Number(supplier.platformTenureMonths || 0);
+    const hasHistory = orderCount > 0 || tenureMonths > 0;
+    const halalStatus = String(supplier.halalStatus || '').toLowerCase();
+    const halalOk = Boolean(supplier.halalCertId) && halalStatus !== 'halal_pending' && halalStatus !== 'pending';
+    const escrowOk = Boolean(supplier.escrowSupported);
+    const onTime = hasHistory ? Number(supplier.onTimePct ?? 0) : 0;
+    const rating = hasHistory ? Number(supplier.rating ?? 0) : 0;
+
+    const historyPts = hasHistory
+      ? Math.min(20, Math.round(Math.min(orderCount, 20) * 0.7 + Math.min(tenureMonths, 12) * 0.5))
+      : 0;
+    const halalPts = halalOk ? 25 : 0;
+    const escrowPts = escrowOk ? 20 : 0;
+    const onTimePts = hasHistory ? Math.round((Math.min(100, onTime) / 100) * 15) : 0;
+    const ratingPts = hasHistory ? Math.round((Math.min(5, rating) / 5) * 20) : 0;
+
+    const score = Math.max(0, Math.min(100, historyPts + halalPts + escrowPts + onTimePts + ratingPts));
+    let tier = 'Low Trust (No History)';
+    let badgeClass = 'trust-tier-standard';
+    if (score >= 92 && halalOk && hasHistory) {
+      tier = 'Platinum Trust';
+      badgeClass = 'trust-tier-platinum';
+    } else if (score >= 82 && hasHistory) {
+      tier = 'Gold Trust';
+      badgeClass = 'trust-tier-gold';
+    } else if (score >= 55 && hasHistory) {
+      tier = 'Developing Trust';
+    }
+
+    return {
+      tier,
+      score,
+      badgeClass,
+      halalOk,
+      escrowOk,
+      hasHistory,
+      formula: 'History (20) + Halal Cert (25) + Escrow (20) + On-Time (15) + Rating (20)',
+      reasoning: hasHistory
+        ? `Calculated from ${orderCount} completed platform orders, ${tenureMonths} months tenure, ${onTime}% on-time delivery, and ${rating}/5 rating.`
+        : 'This score is low on purpose: this company has not completed any trades on ApparelBiz yet, so order history, on-time delivery and buyer rating all score 0. The score can rise after real trades are completed here.',
+      breakdown: [
+        { label: 'Business History & Tenure', pts: historyPts, max: 20, detail: hasHistory ? `${orderCount} orders, ${tenureMonths} mo` : '0 orders (no history yet)' },
+        { label: 'Halal Certification', pts: halalPts, max: 25, detail: halalOk ? supplier.halalCertId : 'Pending / Unverified' },
+        { label: 'Escrow Protection', pts: escrowPts, max: 20, detail: escrowOk ? 'Enabled' : 'Not enabled' },
+        { label: 'On-Time Delivery', pts: onTimePts, max: 15, detail: hasHistory ? `${onTime}%` : 'N/A (0 history)' },
+        { label: 'Buyer Rating', pts: ratingPts, max: 20, detail: hasHistory ? `${rating}/5` : 'N/A (0 history)' }
+      ]
+    };
+  }
+
+  function computeTrustBadge(supplier = {}) {
+    return computeTrustBreakdown(supplier);
+  }
+
+
+  function evaluateSupplierCredibility(supplier) {
+    const sslEscrow = Boolean(supplier.sslEnabled && supplier.escrowSupported);
+    const ratingScore = Math.min(100, Math.round((Number(supplier.rating || 4.5) / 5) * 70 + (sslEscrow ? 30 : 0)));
+    return {
+      sslEscrow,
+      credibilityScore: ratingScore,
+      trust: computeTrustBadge(supplier),
+      kolFeedReady: Boolean(supplier.kolFeedUrl || (supplier.channels && supplier.channels.length)),
+      recommendedLane: supplier.customsLane || 'cn-id-sea-lcl'
+    };
+  }
+
+  function evaluateFactoryGate(factory, reqSpec = {}) {
+    const moq = Number(factory.moq || 0);
+    const tier = moq <= 100 ? '50-100' : moq <= 250 ? '~200' : '>=300';
+    const sampleOk = Number(factory.sampleDays || 7) >= 1 && Number(factory.sampleDays || 7) <= 15;
+    const bulkOk = Number(factory.bulkDays || 30) >= 15 && Number(factory.bulkDays || 30) <= 60;
+    const opacityOk = Number(factory.opacityPct || 98) >= Number(reqSpec.minOpacityPct || 95);
+    const certGatePassed = Boolean(factory.halalCertId && factory.ecoCertId && factory.aqlLevel === 'AQL 2.5');
+
+    return {
+      moqTier: tier,
+      sampleWindowValid: sampleOk,
+      bulkWindowValid: bulkOk,
+      opacityOk,
+      certGatePassed,
+      bridgeReady: certGatePassed && opacityOk && (sampleOk || bulkOk)
+    };
+  }
+
+  function generateLookbookFeed(items = []) {
+    return items.map((it, i) => ({
+      slot: i + 1,
+      sku: it.sku || `SKU-${i + 1}`,
+      title: it.name || 'Modest Capsule',
+      channels: ['Instagram Reels', 'TikTok Shop', 'Lookbook PDF'],
+      upcycleNote: it.upcycleGuide || 'Cold wash, line dry, eligible for brand take-back credit.'
+    }));
+  }
+
+  function runFrameworkQuickCheck() {
+    const profileEl = document.getElementById('fwModestyProfile');
+    const excludeHaramEl = document.getElementById('fwExcludeHaram');
+    const halalOnlyEl = document.getElementById('fwHalalOnly');
+    const moqTierEl = document.getElementById('fwMoqTier');
+    const laneEl = document.getElementById('fwCustomsLane');
+    const scanInputEl = document.getElementById('fwMaterialScanInput');
+    const outEl = document.getElementById('fwQuickResult');
+    if (!outEl) return;
+
+    const customText = scanInputEl ? scanInputEl.value.trim() : '';
+    const materials = ['155 GSM Cey Airflow Crepe', 'Halal-compliant reactive dye'];
+    if (customText) materials.push(customText);
+
+    const res = evaluateConsumerCompliance(
+      {
+        materials,
+        halalCertId: 'BPJPH-ID-2026',
+        looseCut: true,
+        fullCoverage: true,
+        syariCompliant: profileEl ? profileEl.value === 'syari-loose' : true,
+        biodegradable: true,
+        recycledContentPct: 30,
+        recyclingProgram: true
+      },
+      { profile: profileEl ? profileEl.value : 'syari-loose' }
+    );
+    const gate = evaluateFactoryGate({
+      moq: moqTierEl && moqTierEl.value === '50-100' ? 80 : moqTierEl && moqTierEl.value === '~200' ? 200 : 350,
+      sampleDays: 10,
+      bulkDays: 30,
+      opacityPct: 98,
+      halalCertId: 'HALAL-CN-2026',
+      ecoCertId: 'OEKO-TEX-100',
+      aqlLevel: 'AQL 2.5'
+    });
+    const excludeOn = excludeHaramEl ? excludeHaramEl.checked : true;
+    const halalOnly = halalOnlyEl ? halalOnlyEl.checked : false;
+    const haramText = excludeOn
+      ? (res.haramExcluded ? 'PASS (Haram materials/dyes excluded)' : `BLOCKED (${res.haramHits.join(', ')})`)
+      : 'Exclusion off';
+    const laneText = laneEl ? laneEl.value : 'cn-id-sea-lcl';
+
+    outEl.style.background = !res.haramExcluded && excludeOn ? '#fdecec' : 'var(--accent-emerald-bg)';
+    outEl.style.color = !res.haramExcluded && excludeOn ? '#9e2a2b' : 'var(--accent-emerald)';
+    outEl.innerHTML =
+      `<strong>Halal Filter:</strong> ${halalOnly ? 'Verified Only' : 'All'} &nbsp;|&nbsp; ` +
+      `<strong>Modesty:</strong> ${res.modestyScore}/100 &nbsp;|&nbsp; ` +
+      `<strong>Haram Engine:</strong> ${haramText} &nbsp;|&nbsp; ` +
+      `<strong>Eco:</strong> ${res.ecoScore}/100 &nbsp;|&nbsp; ` +
+      `<strong>Factory Gate:</strong> ${gate.certGatePassed ? 'AQL 2.5 + Certs Passed' : 'Pending'} (${gate.moqTier} pcs, ${laneText})`;
+
+    if (typeof window.renderPartners === 'function') {
+      window.renderPartners();
+    }
+  }
+
+  return {
+    HARAM_TOKENS,
+    scanTextForHaram,
+    evaluateConsumerCompliance,
+    computeTrustBadge,
+    computeTrustBreakdown,
+    evaluateSupplierCredibility,
+    evaluateFactoryGate,
+    generateLookbookFeed,
+    runFrameworkQuickCheck
+  };
+})();
+
+</script>
+<script>
+    // Automated Halal Screening Engine (Client-side & Backend-synced)
+    const HARAM_RULES = [
+      { term: 'pork', reason: 'Contains pork' },
+      { term: 'pig', reason: 'Contains pig-derived material' },
+      { term: 'pigs', reason: 'Contains pig-derived material' },
+      { term: 'swine', reason: 'Contains pig-derived material' },
+      { term: 'boar', reason: 'Contains pig-derived material' },
+      { term: 'porcine', reason: 'Contains porcine material' },
+      { term: 'pigskin', reason: 'Contains pigskin leather' },
+      { term: 'hog', reason: 'Contains hog-derived material' },
+      { term: 'lard', reason: 'Contains lard' },
+      { term: 'bacon', reason: 'Contains bacon' },
+      { term: 'ham', reason: 'Contains ham' },
+      { term: 'alcohol', reason: 'Contains alcohol' },
+      { term: 'ethanol', reason: 'Contains ethanol' },
+      { term: 'wine', reason: 'Contains wine' },
+      { term: 'beer', reason: 'Contains beer' },
+      { term: 'liquor', reason: 'Contains liquor' },
+      { term: 'blood', reason: 'Contains blood-derived material' },
+      { term: 'carrion', reason: 'References carrion' }
+    ];
+    const REVIEW_RULES = ['leather', 'gelatin', 'collagen', 'suede', 'fur', 'brush', 'perfume', 'fragrance', 'enzyme'];
+
+    let activeHalalFilter = 'all';
+    function setHalalFilter(filterVal) {
+      activeHalalFilter = filterVal || 'all';
+      document.querySelectorAll('.halal-filter-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.hfilter === activeHalalFilter);
+      });
+      if (typeof renderPartners === 'function') renderPartners();
+    }
+
+    function normalizeHalalStatus(status) {
+      const s = String(status || '').toLowerCase();
+      if (s === 'non_halal' || s === 'non-halal' || s === 'haram') return 'non_halal';
+      if (s === 'halal_pending' || s === 'pending' || s === 'needs_review' || s === 'review') return 'needs_review';
+      return 'halal';
+    }
+
+    function evaluateHalalListing({ title = '', category = '', fabric = '', climateNote = '', certified = false, declaration = 'auto' }) {
+      const haystack = `${title} ${category} ${fabric} ${climateNote}`.toLowerCase();
+      const reasons = [];
+      for (const rule of HARAM_RULES) {
+        const escaped = rule.term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        if (new RegExp(`\\b${escaped}\\b`, 'i').test(haystack)) {
+          reasons.push(rule.reason);
+        }
+      }
+      if (declaration === 'non_halal') {
+        const merged = reasons.length ? reasons : ['Declared NON-HALAL / HARAM by seller'];
+        return { status: 'non_halal', reasons: merged };
+      }
+      if (reasons.length > 0) {
+        return { status: 'non_halal', reasons };
+      }
+      if (declaration === 'needs_review') {
+        return { status: 'needs_review', reasons: ['Marked for Halal compliance review by seller'] };
+      }
+      const needsReview = REVIEW_RULES.some((term) => new RegExp(`\\b${term}\\b`, 'i').test(haystack));
+      if (needsReview && !certified) {
+        return {
+          status: 'needs_review',
+          reasons: ['Sensitive material (e.g. leather/fragrance) without Halal certification']
+        };
+      }
+      if (declaration === 'halal' || certified) {
+        return { status: 'halal', reasons: [] };
+      }
+      return { status: 'halal', reasons: [] };
+    }
+
+    function updatePostHalalPreview() {
+      const box = document.getElementById('postHalalPreview');
+      if (!box) return;
+      const title = (document.getElementById('postTitleInput')?.value || '').trim();
+      const category = document.getElementById('postCategorySelect')?.value || '';
+      const fabric = (document.getElementById('postFabricInput')?.value || '').trim();
+      const climateNote = (document.getElementById('postNotesInput')?.value || '').trim();
+      const certified = Boolean(document.getElementById('postHalalCertInput')?.checked);
+      const declaration = document.getElementById('postHalalDeclarationSelect')?.value || 'auto';
+
+      if (!title && !fabric && !climateNote && !document.getElementById('postIngredientsInput')?.value.trim() && declaration === 'auto') {
+        box.className = 'halal-preview-box needs_review';
+        box.textContent = 'Enter product title, fabric, or notes to preview automated Halal / Non-Halal screening.';
+        return;
+      }
+
+      const check = evaluateHalalListing({ title, category, fabric, climateNote, certified, declaration });
+      if (check.status === 'non_halal') {
+        box.className = 'halal-preview-box haram';
+        box.innerHTML = `<strong>NON-HALAL / HARAM DETECTED:</strong> Buyers &amp; partners will see a red NON-HALAL warning label and highlighted card (${check.reasons.join(', ')}).`;
+      } else if (check.status === 'needs_review') {
+        box.className = 'halal-preview-box needs_review';
+        box.innerHTML = `<strong>NEEDS REVIEW:</strong> ${check.reasons.join(', ')}.`;
+      } else {
+        box.className = 'halal-preview-box';
+        box.innerHTML = '<strong>HALAL COMPLIANT:</strong> Ready to publish with a Halal badge.';
+      }
+    }
+
+    function renderHalalBadgeHtml(listing) {
+      const rawStatus = listing?.halalStatus || listing?.product?.halalStatus || 'halal';
+      const status = normalizeHalalStatus(rawStatus);
+      const reasons = listing?.halalReasons || listing?.product?.halalReasons || [];
+      const label = status === 'non_halal' ? 'NON-HALAL / HARAM' : status === 'needs_review' ? 'NEEDS REVIEW' : 'HALAL';
+      const reasonsHtml = (status === 'non_halal' && Array.isArray(reasons) && reasons.length)
+        ? `<ul class="halal-reasons">${reasons.map(r => `<li>${String(r).replace(/</g, '&lt;')}</li>`).join('')}</ul>`
+        : '';
+      return `<span class="halal-badge ${status === 'non_halal' ? 'haram' : status}">${label}</span>${reasonsHtml}`;
+    }
+
+['postTitleInput','postCategorySelect','postFabricInput','postNotesInput','postHalalCertInput','postHalalDeclarationSelect'].forEach(id => { const el = document.getElementById(id); if (el) { el.addEventListener('input', updatePostHalalPreview); el.addEventListener('change', updatePostHalalPreview); } });</script>
+<script>
+(function(){
+  const input=document.getElementById('postIngredientsInput'), out=document.getElementById('ingredientResults');
+  if(!input||!out) return;
+  const HARAM=/\b(pork|porcine|pigs?|pig ?skins?|hog|boar|swine|lard|babi|blood|carrion)\b|猪/i;
+  const VEGAN=/\b(synthetic|faux|vegan|plant[- ]based|vegetable|pu) (leather|suede|fur|gelatin|glue)\b/i;
+  const DOUBT=/\b(leather|suede|fur|gelatin|collagen|glue|adhesive|softener|finish\w*|sizing|brush\w*|bristle\w*|horn|bone|down|feathers?|tallow|glycerin|stearic|wax|enzyme|alcohol|ethanol|perfume|fragrance|carmine|cochineal|dyes?|ink)\b/i;
+  const OK=/\b(cotton|polyester|rayon|viscose|nylon|spandex|elastane|linen|modal|tencel|lyocell|bamboo|acrylic|sorona|crepe|silk|wool|zipper|plastic|metal|wood|coconut|corozo|shell|(reactive|synthetic) dyes?)\b/i;
+  const SOURCES=[['','Where does it come from?'],['safe','Plant or synthetic'],['cert','Halal-slaughtered animal, with certificate'],['unknown','Animal, or I am not sure'],['pig','Pig']];
+  const answers={};
+  const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+  function scan(){
+    return input.value.split(/[,;\n，、]+/).map(s=>s.trim()).filter(Boolean).map(name=>{
+      const key=name.toLowerCase(), a=answers[key]||{};
+      let status='needs_review', why='Not in our list, so it needs a manual check', ask=false;
+      if(/\b(alcohol|ethanol)[- ]?(based )?(dyes?|finish)\b/.test(key)){status='non_halal';why='Alcohol-based dye or finish';}
+      else if(VEGAN.test(key)){status='halal';why='Declared non-animal';}
+      else if(HARAM.test(key)){status='non_halal';why='Pig-derived, blood or carrion';}
+      else if(/\b(reactive|synthetic) dyes?\b/.test(key)){status='halal';why='Synthetic dye';}
+      else if(DOUBT.test(key)){
+        ask=true; why='Doubtful: can come from animals or alcohol';
+        if(a.source==='safe'){status='halal';why='Seller says plant or synthetic';}
+        if(a.source==='cert'){ if(a.cert){status='halal';why='Seller certificate '+a.cert+' (not verified)';} else why='Enter the certificate number'; }
+        if(a.source==='pig'){status='non_halal';why='Seller says it comes from pig';}
+      }
+      else if(OK.test(key)){status='halal';why='No concern found';}
+      return {name,key,status,why,ask};
+    });
+  }
+  function draw(){
+    const colour={halal:'#12613b',needs_review:'#8a5c12',non_halal:'#9e2a2b'};
+    const label={halal:'OK',needs_review:'Doubtful',non_halal:'Haram'};
+    out.innerHTML=scan().map(r=>{const a=answers[r.key]||{};return `<div style="border:1px solid var(--border-light);border-radius:8px;padding:8px 10px;margin-top:6px;font-size:12.5px;">
+      <strong>${esc(r.name)}</strong> <strong style="color:${colour[r.status]}">${label[r.status]}</strong><div>${esc(r.why)}</div>
+      ${r.ask?`<select class="form-select" data-k="${esc(r.key)}" data-f="source" aria-label="Source of ${esc(r.name)}">${SOURCES.map(s=>`<option value="${s[0]}" ${a.source===s[0]?'selected':''}>${s[1]}</option>`).join('')}</select>`:''}
+      ${r.ask&&a.source==='cert'?`<input class="form-input" data-k="${esc(r.key)}" data-f="cert" placeholder="Certificate number" value="${esc(a.cert||'')}">`:''}</div>`;}).join('');
+  }
+  input.addEventListener('input',()=>{draw();updatePostHalalPreview();});
+  out.addEventListener('change',e=>{const d=e.target.dataset; if(!d.k)return; (answers[d.k]=answers[d.k]||{})[d.f]=e.target.value.trim(); draw(); updatePostHalalPreview();});
+  input.form?.addEventListener('reset',()=>{for(const k in answers)delete answers[k]; out.innerHTML='';});
+  // the listing gets the worst result from both checks
+  const base=evaluateHalalListing, rank={halal:0,needs_review:1,non_halal:2};
+  evaluateHalalListing=function(args){
+    const r=base(args), rows=scan().filter(x=>x.status!=='halal');
+    const status=rows.reduce((s,x)=>rank[x.status]>rank[s]?x.status:s,r.status);
+    return {status,reasons:[...r.reasons,...rows.map(x=>x.name+': '+x.why)]};
+  };
+})();
+</script>
+<script>
+const ABX=(function(){
+  const MIN_OPACITY=95;
+  // sample attributes for the demo companies
+  const SAMPLE={lingnan:{loose:true,cover:true,khimar:false,opacity:98},'keqiao-cloudknit':{loose:true,cover:false,khimar:false,opacity:96}};
+  const WEIGHTS={'syari-loose':{loose:40,cover:35,opaque:25},'standard-modest':{loose:30,cover:40,opaque:30},'khimar-set':{loose:15,cover:30,khimar:40,opaque:15}};
+  const $=id=>document.getElementById(id);
+  function score(p){
+    const w=WEIGHTS[$('fwModestyProfile')?.value]||WEIGHTS['syari-loose'];
+    return Math.max(0,...p.products.map(pr=>{
+      const m=pr.isCustom?pr.modest:SAMPLE[p.id]; if(!m)return 0;
+      const has={loose:m.loose,cover:m.cover,khimar:m.khimar,opaque:m.opacity>=MIN_OPACITY};
+      return Object.keys(w).reduce((s,k)=>s+(has[k]?w[k]:0),0);
+    }));
+  }
+  const moq=p=>Math.min(...[p.moq,...p.products.map(x=>x.moq)].map(Number).filter(n=>n>0));
+  const moqOk=p=>{const t=$('fwMoqTier')?.value; return t==='50-100'?moq(p)<=100:t==='~200'?moq(p)<=200:true;};
+  const badge=p=>`<span class="rating-row">Syar'i match ${score(p)}/100 · from ${moq(p)} pcs</span>`;
+  const read=()=>({loose:$('mdLoose').checked,cover:$('mdCover').checked,khimar:$('mdKhimar').checked,opacity:Number($('mdOpacity').value)||0});
+
+  // ISO 2859-1, general level II, single sampling, normal inspection, AQL 2.5: [largest lot, sample, accept]
+  const PLAN=[[50,5,0],[150,20,1],[280,32,2],[500,50,3],[1200,80,5],[3200,125,7],[10000,200,10]];
+  function plan(lot){
+    if(!Number.isInteger(lot)||lot<2||lot>10000)return null;
+    const r=PLAN.find(x=>lot<=x[0]); return {sample:Math.min(r[1],lot),accept:r[2]};
+  }
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+  let log=[]; try{log=JSON.parse(localStorage.getItem('abx_qc'))||[];}catch(e){}
+  const store=()=>{try{localStorage.setItem('abx_qc',JSON.stringify(log));}catch(e){}};
+  function draw(){
+    $('qcLog').innerHTML=log.map((r,i)=>`<div style="border:1px solid var(--border-light);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:12.5px;">
+      <strong>${esc(r.name)}</strong> (${esc(r.factory)}) <strong style="color:${r.pass?'#12613b':'#9e2a2b'}">${r.pass?'PASS':'FAIL'}</strong>
+      <div>${esc(r.date)}: lot ${r.lot}, inspected ${r.sample}, defects ${r.defects} (limit ${r.accept}), opacity ${r.opacity}% (minimum ${MIN_OPACITY}%)</div>
+      <button type="button" class="halal-filter-pill" data-del="${i}">Delete</button></div>`).join('');
+  }
+  $('qcLot').addEventListener('input',()=>{const p=plan(Number($('qcLot').value));
+    $('qcPlan').textContent=p?`Inspect ${p.sample} random pieces. Accept if major defects are ${p.accept} or fewer.`:'Enter a whole number from 2 to 10000.';});
+  $('qcSave').addEventListener('click',()=>{
+    const lot=Number($('qcLot').value),p=plan(lot),d=$('qcDefects').value,o=$('qcOpacity').value,name=$('qcName').value.trim(),factory=$('qcFactory').value.trim();
+    const defects=Number(d),opacity=Number(o);
+    if(!name||!factory||!p||d===''||!Number.isInteger(defects)||defects<0||defects>p.sample||o===''||opacity<0||opacity>100){
+      $('qcMsg').textContent='Fill in every box. Defects cannot exceed the sample size, and opacity must be 0 to 100.';return;}
+    const pass=defects<=p.accept&&opacity>=MIN_OPACITY;
+    log.unshift({name,factory,lot,sample:p.sample,accept:p.accept,defects,opacity,pass,date:new Date().toLocaleDateString('en-GB')});
+    store();draw();$('qcMsg').textContent=pass?'Saved: batch passed.':'Saved: batch failed.';
+  });
+  $('qcLog').addEventListener('click',e=>{const i=e.target.dataset.del;if(i===undefined)return;log.splice(Number(i),1);store();draw();});
+  draw();
+  return {score,moqOk,badge,read,plan};
+})();
+</script>
+<script>
+    const API_BASE = window.location.origin.startsWith('http') && !window.location.origin.includes('null') ? '' : 'http://localhost:3000';
+    let backendConnected = false;
+
+    const I18N = {
+      en: {
+        brandSub: 'Sino-Indo Apparel Matcher',
+        navOverview: 'Overview',
+        navAccount: '1 Account & Profile',
+        navDiscovery: '2 Match & Discovery',
+        navShortlist: '3 Shortlist & Tracker',
+        serverLive: '● Live Server Connected',
+        serverOffline: '○ Offline Local Mode',
+        messages: 'Messages',
+        authBtnGuest: 'Create Account / Sign In',
+        profileSuffix: 'Profile',
+        guestPill: 'Guest Mode',
+        guestNotice: 'Browsing freely. Register or sign in to lock your role, follow companies, and send inquiries.',
+        viewingAs: 'Viewing catalog as:',
+        roleImporter: 'Indonesian Importer',
+        roleManufacturer: 'Chinese Manufacturer',
+        roleLocked: 'Locked',
+        heroEyebrow: '♡ Cross-Border B2B Apparel Intelligence',
+        heroTitle: 'Bridging Cultures in the Apparel Industry',
+        heroSubtitle: 'AI-powered matchmaking connecting verified Chinese apparel factories (Guangzhou, Keqiao, Shenzhen, Yiwu) with Indonesian wholesale buyers (Tanah Abang, Bandung, Surabaya) through cultural fit, tropical fabric specs, and transparent MOQs.',
+        heroCreateAcc: 'Create Account →',
+        heroBrowse: 'Browse Catalog & Matches',
+        trackImpKicker: 'ID Wholesaler & Importer Track',
+        trackImpHeading: 'Register as Importer / Buyer',
+        trackMfgKicker: 'CN Supplier Track',
+        trackMfgHeading: 'Register as Manufacturer',
+        collageTitle1: 'Guangzhou Silk Looms ↔ Tanah Abang Showrooms',
+        collagePill1: 'Verified Corridor',
+        collageTag2: 'ID Nusantara Heritage',
+        collageTitle2: 'Batik & Modest Cuts',
+        collageTag3: 'CN Silk Road Craft',
+        collageTitle3: 'Keqiao & Guangzhou Mills',
+        searchPlaceholderHero: 'Search modest abayas, 150 GSM rayon, Tanah Abang buyers...',
+        heroExplore: 'Explore Matches →',
+        acctMgmtTitle: 'Account & Profile Management',
+        mgmtRoleLabel: 'Account Role (Locked)',
+        mgmtEmailLabel: 'Login Email',
+        mgmtCompanyLabel: 'Company / Factory Name',
+        mgmtCityLabel: 'City & Trade Hub',
+        mgmtFocusLabel: 'Primary Apparel Focus',
+        saveProfileBtn: 'Save Profile Changes',
+        openDiscoveryBtn: 'Open Discovery →',
+        signOutBtn: 'Sign Out',
+        demoAccountsPanelTitle: 'Demo & Registered Accounts',
+        serverSynced: 'Server Synced',
+        localSynced: 'Local Synced',
+        activeBadge: 'Active',
+        authCreateTitle: 'Create Business Account',
+        authSignInTitle: 'Sign In to Business Account',
+        modeRegister: 'Register',
+        modeSignIn: 'Sign In',
+        selectRoleLabel: '1. Select Your Trade Role',
+        roleOptImporterSub: 'Source factories & wholesale apparel',
+        roleOptManufacturerSub: 'Connect with Indonesian buyers',
+        regCompanyLabel: 'Company / Factory Name *',
+        regCityLabel: 'City & Trade Hub *',
+        regFocusLabel: 'Primary Apparel Focus',
+        authEmailLabel: 'Business Email *',
+        authPasswordLabel: 'Password *',
+        completeRegBtn: 'Complete Registration →',
+        signInBtn: 'Sign In →',
+        builtInDemoTitle: 'Built-In Demo Accounts',
+        builtInDemoDesc: 'Test cross-account messaging and listings using any of the pre-seeded factory or buyer accounts:',
+        demoImpLabel: 'Indonesian Wholesaler',
+        searchPlaceholderDisc: 'Filter by fabric, GSM, city, company, or product...',
+        resetFilters: 'Reset Filters',
+        postListingBtn: '+ Post Listing / Spec',
+        maxMoq: 'Maximum MOQ',
+        targetPriceCap: 'Target Unit Price Cap',
+        catAll: 'All Categories',
+        catModest: 'Modest Wear & Abayas',
+        catRamadan: 'Ramadan / Lebaran Capsule',
+        catCasual: 'Breathable Casuals',
+        catStreetwear: 'Streetwear & Oversized',
+        postPanelTitle: 'Post New Apparel Product / Buyer Spec',
+        postTitleLabel: 'Product / Spec Title *',
+        postCatLabel: 'Category *',
+        postPriceLabel: 'Unit Price (USD) *',
+        postMoqLabel: 'MOQ (pcs) *',
+        postFabricLabel: 'Fabric & GSM Spec *',
+        postSizesLabel: 'Sizes & Colors *',
+        postPhotoLabel: 'Product Photo URL (Optional)',
+        postNotesLabel: 'Climate & Sourcing Notes *',
+        publishListingBtn: 'Publish Listing',
+        myListingsHeading: 'My Posted Listings',
+        noCustomListings: 'No custom listings posted yet.',
+        deleteBtn: 'Delete',
+        resultsManufacturers: 'Verified Chinese Apparel Manufacturers',
+        resultsBuyers: 'Verified Indonesian Wholesale & Retail Buyers',
+        showingPartners: 'Showing {n} partner(s)',
+        specialtyLabel: 'Specialty:',
+        climateFitLabel: 'Cultural & Climate Fit:',
+        aiMatchLabel: 'AI MATCH',
+        leadTimeLabel: 'Lead time:',
+        daysUnit: 'days',
+        inspectRfqBtn: 'Inspect & Sample / RFQ ›',
+        compareBtn: 'Compare',
+        comparingBtn: 'Comparing',
+        messageBtn: 'Message',
+        followBtn: '+ Follow',
+        followingBtn: '✓ Following',
+        mutualFollowBtn: '✓ Mutual Follow',
+        comparisonTitle: 'Side-by-Side Partner Comparison',
+        clearComparison: 'Clear Comparison',
+        noCompareSelected: 'No partners selected for comparison.',
+        trackerTitle: 'Sample Dispatches & RFQ Inquiry Tracker',
+        activeRecords: '{n} Active Records',
+        noInquiriesYet: 'No sample dispatches or RFQs yet.',
+        tabProducts: 'Product Catalog & Specs',
+        tabSample: 'Sample Dispatch',
+        tabRfq: 'Submit Bulk RFQ',
+        itemLabel: 'Item',
+        unitPriceMoqLabel: 'Unit Price & MOQ',
+        fabricLabel: 'Fabric',
+        sizesColorsLabel: 'Sizes & Colors',
+        sampleProdLabel: 'Select Product / Spec',
+        sampleQtyLabel: 'Sample Quantity (pcs)',
+        sampleCourierLabel: 'Courier Lane',
+        submitSampleBtn: 'Submit Sample Record →',
+        rfqProdLabel: 'Product / Line Item',
+        rfqQtyLabel: 'Order Volume (pcs)',
+        rfqPriceLabel: 'Target Unit Price (USD)',
+        submitRfqBtn: 'Send Official RFQ →',
+        chatTitle: 'Direct Trade Messages',
+        chatSub: 'Follow rules active: up to 3 messages before mutual follow unlocks unlimited thread.',
+        chatPlaceholder: 'Write message regarding MOQ, fabric GSM, or sample...',
+        chatSend: 'Send',
+        mutualBanner: '✓ Mutual follow active with',
+        introLimitBanner: 'Intro DM limit: {n} of 3 remaining.',
+        startConversationWith: 'Start a conversation with',
+        youLabel: 'You',
+        toastSignInFirst: 'Please sign in first',
+        toastSignInFollow: 'Please sign in to follow',
+        toastSignInReq: 'Sign in required',
+        toastSignInMsg: 'Please sign in to message',
+        toastProfileUpdated: 'Profile updated',
+        toastSignedOut: 'Signed out',
+        toastListingRemoved: 'Listing removed'
+      },
+      zh: {
+        brandSub: '中印服装跨境智能撮合平台',
+        navOverview: '概览首页',
+        navAccount: '1 账户与企业档案',
+        navDiscovery: '2 供需匹配与发现',
+        navShortlist: '3 对比清单与追踪',
+        serverLive: '● 实时服务器已连接',
+        serverOffline: '○ 本地离线模式',
+        messages: '消息',
+        authBtnGuest: '注册 / 登录',
+        profileSuffix: '企业档案',
+        guestPill: '访客模式',
+        guestNotice: '自由浏览中。注册或登录后可锁定贸易身份、关注企业并发送正式询盘。',
+        viewingAs: '当前浏览视角：',
+        roleImporter: '印尼进口采购商',
+        roleManufacturer: '中国服装制造商',
+        roleLocked: '已锁定',
+        heroEyebrow: '♡ 跨境 B2B 服装供应链智能平台',
+        heroTitle: '连接中印服装产业与商业文化',
+        heroSubtitle: '通过 AI 智能匹配，将经过认证的中国服装工厂（广州、柯桥、深圳、义乌）与印尼批发采购商（丹那阿邦、万隆、泗水）精准对接，涵盖热带面料规格与透明起订量（MOQ）。',
+        heroCreateAcc: '立即注册企业账户 →',
+        heroBrowse: '浏览目录与匹配企业',
+        trackImpKicker: '印尼批发与进口商通道',
+        trackImpHeading: '注册为进口采购商',
+        trackMfgKicker: '中国工厂与供应商通道',
+        trackMfgHeading: '注册为服装制造商',
+        collageTitle1: '广州真丝织造 ↔ 丹那阿邦批发展厅',
+        collagePill1: '认证贸易走廊',
+        collageTag2: '印尼努山塔拉传统美学',
+        collageTitle2: '巴迪克印花与端庄剪裁',
+        collageTag3: '中国丝路纺织工艺',
+        collageTitle3: '柯桥与广州核心面料厂',
+        searchPlaceholderHero: '搜索穆斯林长袍、150克人造丝、丹那阿邦买家...',
+        heroExplore: '探索匹配 →',
+        acctMgmtTitle: '账户与企业档案管理',
+        mgmtRoleLabel: '贸易身份（已锁定）',
+        mgmtEmailLabel: '登录邮箱',
+        mgmtCompanyLabel: '公司 / 工厂名称',
+        mgmtCityLabel: '所在城市与产业带',
+        mgmtFocusLabel: '主营服装品类',
+        saveProfileBtn: '保存档案修改',
+        openDiscoveryBtn: '进入供需匹配 →',
+        signOutBtn: '退出登录',
+        demoAccountsPanelTitle: '演示与已注册企业账户',
+        serverSynced: '服务器已同步',
+        localSynced: '本地已同步',
+        activeBadge: '当前在线',
+        authCreateTitle: '创建企业贸易账户',
+        authSignInTitle: '登录企业贸易账户',
+        modeRegister: '注册',
+        modeSignIn: '登录',
+        selectRoleLabel: '1. 选择您的跨境贸易身份',
+        roleOptImporterSub: '对接优质工厂与采购批发成衣',
+        roleOptManufacturerSub: '直连印尼批发商与零售连锁',
+        regCompanyLabel: '公司 / 工厂名称 *',
+        regCityLabel: '所在城市与产业带 *',
+        regFocusLabel: '主营服装品类',
+        authEmailLabel: '企业邮箱 *',
+        authPasswordLabel: '登录密码 *',
+        completeRegBtn: '完成注册 →',
+        signInBtn: '登录 →',
+        builtInDemoTitle: '内置测试演示账户',
+        builtInDemoDesc: '可使用以下预置的工厂或买家测试账号体验跨账号消息与产品发布：',
+        demoImpLabel: '印尼批发采购商',
+        searchPlaceholderDisc: '按面料、克重(GSM)、城市、公司或产品筛选...',
+        resetFilters: '重置筛选',
+        postListingBtn: '+ 发布产品 / 采购需求',
+        maxMoq: '最大起订量 (MOQ)',
+        targetPriceCap: '目标单价上限',
+        catAll: '全部类目',
+        catModest: '端庄服饰与长袍 (Abaya)',
+        catRamadan: '斋月 / 开斋节系列',
+        catCasual: '透气休闲装',
+        catStreetwear: '潮牌与宽松版型',
+        postPanelTitle: '发布新服装产品 / 采购需求规格',
+        postTitleLabel: '产品 / 需求标题 *',
+        postCatLabel: '所属类目 *',
+        postPriceLabel: '单价 (美元 USD) *',
+        postMoqLabel: '起订量 MOQ (件) *',
+        postFabricLabel: '面料与克重规格 *',
+        postSizesLabel: '尺码与颜色 *',
+        postPhotoLabel: '产品图片链接（选填）',
+        postNotesLabel: '热带气候适配与采购备注 *',
+        publishListingBtn: '立即发布',
+        myListingsHeading: '我发布的供应 / 需求列表',
+        noCustomListings: '暂未发布自定义产品或需求。',
+        deleteBtn: '删除',
+        resultsManufacturers: '已认证中国服装制造企业',
+        resultsBuyers: '已认证印尼批发与零售采购商',
+        showingPartners: '共显示 {n} 家匹配企业',
+        specialtyLabel: '核心工艺与面料：',
+        climateFitLabel: '文化与热带气候适配：',
+        aiMatchLabel: 'AI 匹配度',
+        leadTimeLabel: '交货周期：',
+        daysUnit: '天',
+        inspectRfqBtn: '查看详情 / 寄样与询价 ›',
+        compareBtn: '加入对比',
+        comparingBtn: '对比中',
+        messageBtn: '发消息',
+        followBtn: '+ 关注',
+        followingBtn: '✓ 已关注',
+        mutualFollowBtn: '✓ 互相关注',
+        comparisonTitle: '合作伙伴横向对比',
+        clearComparison: '清空对比',
+        noCompareSelected: '尚未选择需要对比的合作伙伴。',
+        trackerTitle: '寄样物流与大货询盘 (RFQ) 追踪',
+        activeRecords: '{n} 条有效记录',
+        noInquiriesYet: '暂无寄样或大货询价记录。',
+        tabProducts: '产品目录与规格',
+        tabSample: '样品寄送登记',
+        tabRfq: '提交大货询价 (RFQ)',
+        itemLabel: '产品名称',
+        unitPriceMoqLabel: '单价与起订量',
+        fabricLabel: '面料规格',
+        sizesColorsLabel: '尺码与配色',
+        sampleProdLabel: '选择产品 / 规格',
+        sampleQtyLabel: '样品数量 (件)',
+        sampleCourierLabel: '跨境物流渠道',
+        submitSampleBtn: '提交样品记录 →',
+        rfqProdLabel: '询价产品 / 款号',
+        rfqQtyLabel: '预计采购数量 (件)',
+        rfqPriceLabel: '目标单价 (美元 USD)',
+        submitRfqBtn: '发送正式询价单 →',
+        chatTitle: '跨境贸易即时消息',
+        chatSub: '关注规则生效中：互相关注前最多可发送 3 条破冰消息，互关后解锁无限沟通。',
+        chatPlaceholder: '输入关于起订量、面料克重或样品的沟通内容...',
+        chatSend: '发送',
+        mutualBanner: '✓ 已互相关注：',
+        introLimitBanner: '破冰消息限制：剩余 {n} / 3 条。',
+        startConversationWith: '开始与以下企业沟通：',
+        youLabel: '我方',
+        toastSignInFirst: '请先登录企业账户',
+        toastSignInFollow: '请先登录后再关注企业',
+        toastSignInReq: '需要登录账户',
+        toastSignInMsg: '请先登录后再发送消息',
+        toastProfileUpdated: '企业档案已更新',
+        toastSignedOut: '已退出登录',
+        toastListingRemoved: '已删除该发布记录'
+      },
+      id: {
+        brandSub: 'Pencocokan Garmen Tiongkok–Indonesia',
+        navOverview: 'Beranda',
+        navAccount: '1 Akun & Profil',
+        navDiscovery: '2 Pencocokan & Katalog',
+        navShortlist: '3 Perbandingan & Pelacak',
+        serverLive: '● Server Langsung Terhubung',
+        serverOffline: '○ Mode Lokal Offline',
+        messages: 'Pesan',
+        authBtnGuest: 'Daftar / Masuk',
+        profileSuffix: 'Profil',
+        guestPill: 'Mode Tamu',
+        guestNotice: 'Menjelajah bebas. Daftar atau masuk untuk mengunci peran bisnis, mengikuti mitra, dan mengirim RFQ.',
+        viewingAs: 'Melihat katalog sebagai:',
+        roleImporter: 'Importir Indonesia',
+        roleManufacturer: 'Pabrik Tiongkok',
+        roleLocked: 'Terkunci',
+        heroEyebrow: '♡ Kecerdasan B2B Garmen Lintas Negara',
+        heroTitle: 'Menjembatani Budaya dalam Industri Garmen',
+        heroSubtitle: 'Pencocokan berbasis AI yang menghubungkan pabrik garmen terverifikasi di Tiongkok (Guangzhou, Keqiao, Shenzhen, Yiwu) dengan grosir Indonesia (Tanah Abang, Bandung, Surabaya) melalui spesifikasi kain tropis dan MOQ transparan.',
+        heroCreateAcc: 'Buat Akun Bisnis →',
+        heroBrowse: 'Jelajahi Katalog & Mitra',
+        trackImpKicker: 'Jalur Grosir & Importir ID',
+        trackImpHeading: 'Daftar sebagai Importir / Pembeli',
+        trackMfgKicker: 'Jalur Pemasok CN',
+        trackMfgHeading: 'Daftar sebagai Produsen / Pabrik',
+        collageTitle1: 'Tenun Sutra Guangzhou ↔ Showroom Tanah Abang',
+        collagePill1: 'Koridor Terverifikasi',
+        collageTag2: 'Warisan Nusantara ID',
+        collageTitle2: 'Batik & Potongan Busana Muslim',
+        collageTag3: 'Kriya Jalur Sutra CN',
+        collageTitle3: 'Pabrik Tekstil Keqiao & Guangzhou',
+        searchPlaceholderHero: 'Cari gamis abaya, rayon 150 GSM, pembeli Tanah Abang...',
+        heroExplore: 'Lihat Kecocokan →',
+        acctMgmtTitle: 'Manajemen Akun & Profil Bisnis',
+        mgmtRoleLabel: 'Peran Akun (Terkunci)',
+        mgmtEmailLabel: 'Email Masuk',
+        mgmtCompanyLabel: 'Nama Perusahaan / Pabrik',
+        mgmtCityLabel: 'Kota & Pusat Perdagangan',
+        mgmtFocusLabel: 'Fokus Utama Produk Garmen',
+        saveProfileBtn: 'Simpan Perubahan Profil',
+        openDiscoveryBtn: 'Buka Pencocokan →',
+        signOutBtn: 'Keluar',
+        demoAccountsPanelTitle: 'Akun Demo & Terdaftar',
+        serverSynced: 'Tersinkron Server',
+        localSynced: 'Tersinkron Lokal',
+        activeBadge: 'Aktif',
+        authCreateTitle: 'Buat Akun Bisnis',
+        authSignInTitle: 'Masuk ke Akun Bisnis',
+        modeRegister: 'Daftar',
+        modeSignIn: 'Masuk',
+        selectRoleLabel: '1. Pilih Peran Perdagangan Anda',
+        roleOptImporterSub: 'Cari pabrik & garmen grosir langsung',
+        roleOptManufacturerSub: 'Terhubung dengan pembeli grosir Indonesia',
+        regCompanyLabel: 'Nama Perusahaan / Pabrik *',
+        regCityLabel: 'Kota & Pusat Perdagangan *',
+        regFocusLabel: 'Fokus Utama Produk Garmen',
+        authEmailLabel: 'Email Bisnis *',
+        authPasswordLabel: 'Kata Sandi *',
+        completeRegBtn: 'Selesaikan Pendaftaran →',
+        signInBtn: 'Masuk →',
+        builtInDemoTitle: 'Akun Demo Bawaan',
+        builtInDemoDesc: 'Uji pesan lintas akun dan pemasangan produk menggunakan akun pabrik atau pembeli bawaan:',
+        demoImpLabel: 'Grosir Indonesia',
+        searchPlaceholderDisc: 'Filter berdasarkan kain, GSM, kota, perusahaan, atau produk...',
+        resetFilters: 'Atur Ulang Filter',
+        postListingBtn: '+ Pasang Produk / Permintaan',
+        maxMoq: 'Maksimum MOQ',
+        targetPriceCap: 'Batas Harga Satuan Target',
+        catAll: 'Semua Kategori',
+        catModest: 'Busana Muslim & Abaya',
+        catRamadan: 'Koleksi Ramadan / Lebaran',
+        catCasual: 'Kasual Sejuk & Menyerap Keringat',
+        catStreetwear: 'Streetwear & Oversized',
+        postPanelTitle: 'Pasang Produk Garmen / Spesifikasi Pembeli Baru',
+        postTitleLabel: 'Judul Produk / Spesifikasi *',
+        postCatLabel: 'Kategori *',
+        postPriceLabel: 'Harga Satuan (USD) *',
+        postMoqLabel: 'MOQ (pcs) *',
+        postFabricLabel: 'Spesifikasi Kain & GSM *',
+        postSizesLabel: 'Ukuran & Warna *',
+        postPhotoLabel: 'URL Foto Produk (Opsional)',
+        postNotesLabel: 'Catatan Iklim & Sumber Bahan *',
+        publishListingBtn: 'Terbitkan Daftar',
+        myListingsHeading: 'Daftar Produk Saya',
+        noCustomListings: 'Belum ada daftar produk khusus yang diterbitkan.',
+        deleteBtn: 'Hapus',
+        resultsManufacturers: 'Produsen Garmen Tiongkok Terverifikasi',
+        resultsBuyers: 'Pembeli Grosir & Ritel Indonesia Terverifikasi',
+        showingPartners: 'Menampilkan {n} mitra terverifikasi',
+        specialtyLabel: 'Spesialisasi:',
+        climateFitLabel: 'Kesesuaian Budaya & Iklim:',
+        aiMatchLabel: 'COCOK AI',
+        leadTimeLabel: 'Waktu produksi:',
+        daysUnit: 'hari',
+        inspectRfqBtn: 'Detail & Sampel / RFQ ›',
+        compareBtn: 'Bandingkan',
+        comparingBtn: 'Dibandingkan',
+        messageBtn: 'Pesan',
+        followBtn: '+ Ikuti',
+        followingBtn: '✓ Mengikuti',
+        mutualFollowBtn: '✓ Saling Mengikuti',
+        comparisonTitle: 'Perbandingan Mitra Berdampingan',
+        clearComparison: 'Hapus Perbandingan',
+        noCompareSelected: 'Belum ada mitra yang dipilih untuk dibandingkan.',
+        trackerTitle: 'Pelacak Pengiriman Sampel & Permintaan RFQ',
+        activeRecords: '{n} Catatan Aktif',
+        noInquiriesYet: 'Belum ada pengiriman sampel atau RFQ.',
+        tabProducts: 'Katalog & Spesifikasi Produk',
+        tabSample: 'Pengiriman Sampel',
+        tabRfq: 'Kirim RFQ Grosir',
+        itemLabel: 'Produk',
+        unitPriceMoqLabel: 'Harga Satuan & MOQ',
+        fabricLabel: 'Bahan Kain',
+        sizesColorsLabel: 'Ukuran & Warna',
+        sampleProdLabel: 'Pilih Produk / Spesifikasi',
+        sampleQtyLabel: 'Jumlah Sampel (pcs)',
+        sampleCourierLabel: 'Jalur Kurir',
+        submitSampleBtn: 'Kirim Catatan Sampel →',
+        rfqProdLabel: 'Produk / Item Baris',
+        rfqQtyLabel: 'Volume Pesanan (pcs)',
+        rfqPriceLabel: 'Target Harga Satuan (USD)',
+        submitRfqBtn: 'Kirim RFQ Resmi →',
+        chatTitle: 'Pesan Dagang Langsung',
+        chatSub: 'Aturan ikuti aktif: maksimal 3 pesan sebelum saling mengikuti membuka obrolan tanpa batas.',
+        chatPlaceholder: 'Tulis pesan mengenai MOQ, GSM kain, atau sampel...',
+        chatSend: 'Kirim',
+        mutualBanner: '✓ Saling mengikuti aktif dengan',
+        introLimitBanner: 'Batas pesan perkenalan: tersisa {n} dari 3.',
+        startConversationWith: 'Mulai percakapan dengan',
+        youLabel: 'Anda',
+        toastSignInFirst: 'Silakan masuk terlebih dahulu',
+        toastSignInFollow: 'Silakan masuk untuk mengikuti mitra',
+        toastSignInReq: 'Harap masuk terlebih dahulu',
+        toastSignInMsg: 'Silakan masuk untuk mengirim pesan',
+        toastProfileUpdated: 'Profil diperbarui',
+        toastSignedOut: 'Berhasil keluar',
+        toastListingRemoved: 'Daftar dihapus'
+      }
+    };
+
+    let currentLang = localStorage.getItem('apparelbiz_lang') || 'en';
+
+    function t(key, vars = {}) {
+      let str = (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
+      Object.keys(vars).forEach(k => {
+        str = str.replace(`{${k}}`, vars[k]);
+      });
+      return str;
+    }
+
+    function setLanguage(lang) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      localStorage.setItem('apparelbiz_lang', lang);
+      document.documentElement.lang = lang;
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+      applyTranslations();
+      renderHeaderAndStrip();
+      renderAccountProfileView();
+      renderPartners();
+      renderShortlistAndTracker();
+      if (document.getElementById('chatModal').classList.contains('open')) renderChatModal();
+    }
+
+    function applyTranslations() {
+      const setText = (id, key) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = t(key);
+      };
+      const setSelText = (sel, key) => {
+        const el = document.querySelector(sel);
+        if (el) el.textContent = t(key);
+      };
+      const setPlaceholder = (id, key) => {
+        const el = document.getElementById(id);
+        if (el) el.placeholder = t(key);
+      };
+
+      setText('brandSubText', 'brandSub');
+      setSelText('.nav-tab[data-view="landing"]', 'navOverview');
+      setSelText('.nav-tab[data-view="account"]', 'navAccount');
+      setSelText('.nav-tab[data-view="discovery"]', 'navDiscovery');
+      setSelText('.nav-tab[data-view="shortlist"]', 'navShortlist');
+      setText('headerMsgLabel', 'messages');
+      setText('viewingAsLabel', 'viewingAs');
+      setText('perspImporterBtn', 'roleImporter');
+      setText('perspManufacturerBtn', 'roleManufacturer');
+
+      const syncBadge = document.getElementById('backendSyncBadge');
+      if (syncBadge) syncBadge.textContent = backendConnected ? t('serverLive') : t('serverOffline');
+
+      setText('heroEyebrowText', 'heroEyebrow');
+      setText('heroTitleText', 'heroTitle');
+      setText('heroSubtitleText', 'heroSubtitle');
+      setText('heroCreateAccBtn', 'heroCreateAcc');
+      setText('heroBrowseBtn', 'heroBrowse');
+      setText('trackImpKicker', 'trackImpKicker');
+      setText('trackImpHeading', 'trackImpHeading');
+      setText('trackMfgKicker', 'trackMfgKicker');
+      setText('trackMfgHeading', 'trackMfgHeading');
+      setText('collageTitle1', 'collageTitle1');
+      setText('collagePill1', 'collagePill1');
+      setText('collageTag2', 'collageTag2');
+      setText('collageTitle2', 'collageTitle2');
+      setText('collageTag3', 'collageTag3');
+      setText('collageTitle3', 'collageTitle3');
+      setPlaceholder('landingSearchInput', 'searchPlaceholderHero');
+      setText('heroExploreBtn', 'heroExplore');
+
+      setText('acctMgmtTitle', 'acctMgmtTitle');
+      setText('mgmtRoleLabel', 'mgmtRoleLabel');
+      setText('mgmtEmailLabel', 'mgmtEmailLabel');
+      setText('mgmtCompanyLabel', 'mgmtCompanyLabel');
+      setText('mgmtCityLabel', 'mgmtCityLabel');
+      setText('mgmtFocusLabel', 'mgmtFocusLabel');
+      setText('saveProfileBtn', 'saveProfileBtn');
+      setText('openDiscoveryBtn', 'openDiscoveryBtn');
+      setText('signOutBtn', 'signOutBtn');
+      setText('demoAccountsPanelTitle', 'demoAccountsPanelTitle');
+
+      setText('modeRegisterBtn', 'modeRegister');
+      setText('modeSignInBtn', 'modeSignIn');
+      setText('selectRoleLabel', 'selectRoleLabel');
+      setText('roleOptImporterTitle', 'roleImporter');
+      setText('roleOptImporterSub', 'roleOptImporterSub');
+      setText('roleOptManufacturerTitle', 'roleManufacturer');
+      setText('roleOptManufacturerSub', 'roleOptManufacturerSub');
+      setText('regCompanyLabel', 'regCompanyLabel');
+      setText('regCityLabel', 'regCityLabel');
+      setText('regFocusLabel', 'regFocusLabel');
+      setText('authEmailLabel', 'authEmailLabel');
+      setText('authPasswordLabel', 'authPasswordLabel');
+      setText('authPanelTitle', state.authMode === 'register' ? 'authCreateTitle' : 'authSignInTitle');
+      setText('authSubmitBtn', state.authMode === 'register' ? 'completeRegBtn' : 'signInBtn');
+      setText('builtInDemoTitle', 'builtInDemoTitle');
+      setText('builtInDemoDesc', 'builtInDemoDesc');
+      setText('demoMfgLabel', 'roleManufacturer');
+      setText('demoImpLabel', 'demoImpLabel');
+
+      setPlaceholder('discoverySearchInput', 'searchPlaceholderDisc');
+      setText('resetFiltersBtn', 'resetFilters');
+      setText('postListingToggleBtn', 'postListingBtn');
+      setText('maxMoqLabel', 'maxMoq');
+      setText('targetPriceLabel', 'targetPriceCap');
+      setText('postListingPanelTitle', 'postPanelTitle');
+      setText('postTitleLabel', 'postTitleLabel');
+      setText('postCatLabel', 'postCatLabel');
+      setText('postPriceLabel', 'postPriceLabel');
+      setText('postMoqLabel', 'postMoqLabel');
+      setText('postFabricLabel', 'postFabricLabel');
+      setText('postSizesLabel', 'postSizesLabel');
+      setText('postPhotoLabel', 'postPhotoLabel');
+      setText('postNotesLabel', 'postNotesLabel');
+      setText('publishListingBtn', 'publishListingBtn');
+
+      setText('comparisonPanelTitle', 'comparisonTitle');
+      setText('clearComparisonBtn', 'clearComparison');
+      setText('trackerPanelTitle', 'trackerTitle');
+
+      setSelText('.modal-tab[data-mtab="products"]', 'tabProducts');
+      setSelText('.modal-tab[data-mtab="sample"]', 'tabSample');
+      setSelText('.modal-tab[data-mtab="rfq"]', 'tabRfq');
+      setText('sampleProdLabel', 'sampleProdLabel');
+      setText('sampleQtyLabel', 'sampleQtyLabel');
+      setText('sampleCourierLabel', 'sampleCourierLabel');
+      setText('submitSampleBtn', 'submitSampleBtn');
+      setText('rfqProdLabel', 'rfqProdLabel');
+      setText('rfqQtyLabel', 'rfqQtyLabel');
+      setText('rfqPriceLabel', 'rfqPriceLabel');
+      setText('submitRfqBtn', 'submitRfqBtn');
+
+      setText('chatModalTitle', 'chatTitle');
+      setText('chatModalSub', 'chatSub');
+      setPlaceholder('chatMessageInput', 'chatPlaceholder');
+      setText('chatSendBtn', 'chatSend');
+
+      const categoryMap = [
+        { key: 'All Categories', label: t('catAll') },
+        { key: 'Modest Wear & Abayas', label: t('catModest') },
+        { key: 'Ramadan / Lebaran Capsule', label: t('catRamadan') },
+        { key: 'Breathable Casuals', label: t('catCasual') },
+        { key: 'Streetwear & Oversized', label: t('catStreetwear') }
+      ];
+      const pillContainer = document.getElementById('categoryPills');
+      if (pillContainer) {
+        pillContainer.innerHTML = categoryMap.map(c =>
+          `<button class="cat-pill ${activeCategory === c.key ? 'active' : ''}" onclick="activeCategory='${c.key}'; applyTranslations(); renderPartners();">${c.label}</button>`
+        ).join('');
+      }
+    }
+
+    const FALLBACK_APPAREL_IMG = 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=900&q=80';
+    const SURYA_BOUTIQUE_IMG = 'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=900&q=80';
+
+    const SEED_ACCOUNTS = [
+      {
+        email: 'factory@lingnan-apparel.cn',
+        password: 'demo1234',
+        role: 'manufacturer',
+        company: 'Guangzhou Lingnan Modest Apparel Co., Ltd.',
+        city: 'Panyu, Guangzhou, China',
+        focus: 'Modest Wear & Abayas',
+        tradeId: 'CN-MFG-101',
+        partnerId: 'lingnan'
+      },
+      {
+        email: 'buyer@surya-wholesale.id',
+        password: 'demo1234',
+        role: 'importer',
+        company: 'PT Surya Modest & Tanah Abang Buyers',
+        city: 'Tanah Abang, Jakarta',
+        focus: 'Modest Wear & Abayas',
+        tradeId: 'ID-IMP-201',
+        partnerId: 'surya-wholesalers'
+      }
+    ];
+
+    const partners = [
+      {
+        id: 'lingnan',
+        side: 'manufacturer',
+        completedOrders: 0,
+        orderHistoryCount: 0,
+        platformTenureMonths: 0,
+        completedOrders: 0,
+        orderHistoryCount: 0,
+        platformTenureMonths: 0,
+        name: 'Guangzhou Lingnan Modest Apparel Co., Ltd.',
+        city: 'Panyu, Guangzhou, China',
+        contactName: 'Lin Xiaomei',
+        contactRole: 'Export Director',
+        verifiedBadge: 'SGS & Halal-Process Verified',
+        halalCertId: 'BPJPH-CN-2026-081',
+        halalIssuer: 'BPJPH / MUI Recognized',
+        rating: 4.9,
+        reviewCount: 128,
+        onTimePct: 98,
+        escrowSupported: true,
+        sslEnabled: true,
+        image: FALLBACK_APPAREL_IMG,
+        visualTag: 'GUANGZHOU ATELIER • 150 GSM CREPE',
+        visualCaption: 'Dedicated modest-wear sewing lines & tropical airflow fabric mill',
+        categories: ['Modest Wear & Abayas', 'Ramadan / Lebaran Capsule', 'Breathable Casuals'],
+        fabricSpec: '145–165 GSM Cey Airflow Crepe, Bamboo Rayon & Voile',
+        climateFit: 'Engineered for 32°C+ high-humidity Jakarta & Surabaya wear',
+        moq: 150,
+        priceUsd: 5.40,
+        leadTimeDays: 14,
+        baseMatch: 98,
+        followsUserBack: true,
+        products: [
+          {
+            id: 'ln-abaya-01',
+            name: 'Nusantara Airflow Pleated Abaya Set',
+            sku: 'LN-2025-AB1',
+            priceUsd: 6.20,
+            moq: 150,
+            fabric: '155 GSM High-Twist Cey Airflow Crepe',
+            sizes: 'S, M, L, XL, XXL',
+            colors: 'Sage Olive, Warm Sand, Espresso',
+            climateNote: 'Moisture-wicking weave tested for humid tropical climates.',
+            image: 'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=900&q=80'
+          }
+        ]
+      },
+      {
+        id: 'keqiao-cloudknit',
+        side: 'manufacturer',
+        completedOrders: 0,
+        orderHistoryCount: 0,
+        platformTenureMonths: 0,
+        name: 'Shaoxing Keqiao CloudKnit Textiles & Garments',
+        city: 'Keqiao, Zhejiang, China',
+        contactName: 'Chen Wei',
+        contactRole: 'Head of SEA Merchandising',
+        verifiedBadge: 'OEKO-TEX Standard 100',
+        halalCertId: '',
+        halalIssuer: 'Pending Audit',
+        rating: 4.6,
+        reviewCount: 74,
+        onTimePct: 95,
+        escrowSupported: true,
+        sslEnabled: true,
+        image: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=900&q=80',
+        visualTag: 'KEQIAO MILL • COOL-TOUCH KNITS',
+        visualCaption: 'Vertical fabric knitting & UV-cut casual wear factory in Keqiao',
+        categories: ['Breathable Casuals', 'Streetwear & Oversized'],
+        fabricSpec: '180–220 GSM Sorona Cool-Touch Cotton & Tencel Modal',
+        climateFit: 'Instant cool-touch Q-max > 0.18 rating for daily urban commuting',
+        moq: 200,
+        priceUsd: 4.10,
+        leadTimeDays: 12,
+        baseMatch: 94,
+        followsUserBack: false,
+        products: [
+          {
+            id: 'kq-tee-01',
+            name: 'TropiCool 200 GSM Sorona Oversized Tee',
+            sku: 'KQ-SR-200',
+            priceUsd: 4.10,
+            moq: 200,
+            fabric: '200 GSM 65% Combed Cotton / 35% Sorona Cool-Touch Jersey',
+            sizes: 'M, L, XL, XXL',
+            colors: 'Washed Charcoal, Off-White, Forest Pine',
+            climateNote: 'Quick-dry inner yarn pulls perspiration away from skin.',
+            image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80'
+          }
+        ]
+      },
+      {
+        id: 'surya-wholesalers',
+        side: 'importer',
+        name: 'PT Surya Modest & Tanah Abang Buyers',
+        city: 'Tanah Abang, Jakarta',
+        contactName: 'Rizky Pratama',
+        contactRole: 'Head of Wholesale Sourcing',
+        verifiedBadge: 'Gold Export Verified',
+        halalCertId: 'BPJPH-ID-2026-204',
+        halalIssuer: 'BPJPH Indonesia',
+        rating: 4.8,
+        reviewCount: 92,
+        onTimePct: 97,
+        escrowSupported: true,
+        sslEnabled: true,
+        image: SURYA_BOUTIQUE_IMG,
+        visualTag: 'TANAH ABANG WHOLESALE BUYER HUB',
+        visualCaption: 'Tanah Abang Block A wholesale distribution & boutique demand',
+        categories: ['Modest Wear & Abayas', 'Ramadan / Lebaran Capsule', 'Breathable Casuals'],
+        fabricSpec: '140–170 GSM Airflow Crepe, Rayon & Poplin',
+        climateFit: 'Seeks modest abayas, Lebaran family capsules & breathable daily sets',
+        moq: 150,
+        priceUsd: 6.50,
+        leadTimeDays: 18,
+        baseMatch: 97,
+        followsUserBack: true,
+        products: [
+          {
+            id: 'sb-req-01',
+            name: 'Tanah Abang Lebaran Buyer Spec Brief',
+            sku: 'BYR-JKT-88',
+            priceUsd: 6.50,
+            moq: 150,
+            fabric: '150 GSM Cey Airflow Crepe / Crinkle Rayon',
+            sizes: 'All-Size (Fit to XL) & S–XXL Packs',
+            colors: 'Earth Tones (Mocca, Sage, Broken White, Black)',
+            climateNote: 'Recurring monthly restock of 1,500–3,000 pcs per style.',
+            image: SURYA_BOUTIQUE_IMG
+          }
+        ]
+      },
+      {
+        id: 'bandung-collective',
+        side: 'importer',
+        name: 'CV Bandung Distro & Streetwear Collective',
+        city: 'Bandung, West Java',
+        contactName: 'Nadia Kusuma',
+        contactRole: 'Merchandising Lead',
+        verifiedBadge: 'Verified Retail Chain (14 Stores)',
+        halalCertId: 'BPJPH-ID-2026-319',
+        halalIssuer: 'BPJPH Indonesia',
+        rating: 4.7,
+        reviewCount: 56,
+        onTimePct: 94,
+        escrowSupported: true,
+        sslEnabled: true,
+        image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80',
+        visualTag: 'BANDUNG RETAIL & DISTRO GROUP',
+        visualCaption: '14 youth fashion outlets across Bandung, Yogyakarta & Surabaya',
+        categories: ['Streetwear & Oversized', 'Breathable Casuals'],
+        fabricSpec: '200–240 GSM Heavy Cool Cotton, Linen-Rayon & Ripstop',
+        climateFit: 'Looking for boxy resort shirts, breathable cargo sets & OEM partners',
+        moq: 250,
+        priceUsd: 5.80,
+        leadTimeDays: 20,
+        baseMatch: 92,
+        followsUserBack: true,
+        products: [
+          {
+            id: 'bd-req-01',
+            name: 'Bandung Resort Linen-Rayon Shirt Spec',
+            sku: 'BYR-BDG-19',
+            priceUsd: 5.80,
+            moq: 250,
+            fabric: '165 GSM Slub Linen-Rayon Blend',
+            sizes: 'M, L, XL',
+            colors: 'Ecru, Olive Drab, Navy, Rust',
+            climateNote: 'Needs coconut-shell buttons and custom woven neck label.',
+            image: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=80'
+          }
+        ]
+      }
+    ];
+
+    const LOCAL_STORE_KEY = 'apparelbiz_offline_state_v1';
+
+    function loadOfflineState() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        registeredAccounts: [...SEED_ACCOUNTS],
+        customListings: [],
+        conversations: {},
+        followsByPartner: {},
+        inquiriesByPartner: {}
+      };
+    }
+
+    function saveOfflineState() {
+      try {
+        localStorage.setItem(LOCAL_STORE_KEY, JSON.stringify({
+          registeredAccounts: state.registeredAccounts,
+          customListings: state.customListings,
+          conversations: state.conversations,
+          followsByPartner: state.followsByPartner,
+          inquiriesByPartner: state.inquiriesByPartner
+        }));
+      } catch (e) {}
+    }
+
+    let state = {
+      guestPerspective: 'importer',
+      authMode: 'register',
+      registerRole: 'importer',
+      account: null,
+      registeredAccounts: [...SEED_ACCOUNTS],
+      customListings: [],
+      conversations: {},
+      followsByPartner: {},
+      inquiriesByPartner: {},
+      compareIds: []
+    };
+
+    let activeCategory = 'All Categories';
+    let currentInspectPartnerId = null;
+    let currentInspectProductId = null;
+    let activeChatPartnerId = 'lingnan';
+
+    async function apiRequest(endpoint, options = {}) {
+      const res = await fetch(`${API_BASE}${endpoint}`, {
+        headers: { 'Content-Type': 'application/json' },
+        ...options
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Server request failed');
+      return data;
+    }
+
+    async function syncFromBackend() {
+      const badge = document.getElementById('backendSyncBadge');
+      try {
+        const remote = await apiRequest('/api/state');
+        backendConnected = true;
+        badge.textContent = t('serverLive');
+        state.registeredAccounts = remote.registeredAccounts || [...SEED_ACCOUNTS];
+        state.customListings = remote.customListings || [];
+        state.conversations = remote.conversations || {};
+        state.followsByPartner = remote.followsByPartner || {};
+        state.inquiriesByPartner = remote.inquiriesByPartner || {};
+      } catch (err) {
+        backendConnected = false;
+        badge.textContent = t('serverOffline');
+        const local = loadOfflineState();
+        state.registeredAccounts = local.registeredAccounts || [...SEED_ACCOUNTS];
+        state.customListings = local.customListings || [];
+        state.conversations = local.conversations || {};
+        state.followsByPartner = local.followsByPartner || {};
+        state.inquiriesByPartner = local.inquiriesByPartner || {};
+      }
+      syncAccountPartnersIntoCatalog();
+      applyCustomListings();
+      renderHeaderAndStrip();
+      renderAccountProfileView();
+      renderPartners();
+      if (document.getElementById('chatModal').classList.contains('open')) renderChatModal();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastEl');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function formatDualPrice(usd) {
+      const idr = Math.round(usd * 15850).toLocaleString('en-US');
+      const rmb = (usd * 7.22).toFixed(1);
+      return `$${usd.toFixed(2)} (Rp ${idr} / ¥${rmb})`;
+    }
+
+    function getActiveSide() {
+      return state.account ? state.account.role : state.guestPerspective;
+    }
+
+    function getActiveActorId() {
+      if (state.account) return state.account.partnerId;
+      return state.guestPerspective === 'manufacturer' ? 'guest-manufacturer' : 'guest-importer';
+    }
+
+    function getConversationKey(a, b) {
+      return [String(a || ''), String(b || '')].sort().join('__AND__');
+    }
+
+    function syncAccountPartnersIntoCatalog() {
+      (state.registeredAccounts || []).forEach(acc => {
+        if (!acc || !acc.partnerId) return;
+        const existing = partners.find(p => p.id === acc.partnerId);
+        if (existing) {
+          existing.name = acc.company;
+          existing.city = acc.city;
+          return;
+        }
+        const isMfg = acc.role === 'manufacturer';
+        partners.unshift({
+          id: acc.partnerId,
+          side: isMfg ? 'manufacturer' : 'importer',
+          name: acc.company,
+          city: acc.city,
+          contactName: acc.email.split('@')[0],
+          contactRole: isMfg ? 'Export Manager' : 'Wholesale Buyer',
+          verifiedBadge: `Verified Member • ${acc.tradeId}`,
+          image: isMfg ? FALLBACK_APPAREL_IMG : SURYA_BOUTIQUE_IMG,
+          visualTag: isMfg ? 'VERIFIED MANUFACTURER' : 'VERIFIED WHOLESALE BUYER',
+          visualCaption: `${acc.focus} • ${acc.city}`,
+          categories: [acc.focus || 'Modest Wear & Abayas'],
+          fabricSpec: '150–180 GSM Tropical Breathable Fabrics',
+          climateFit: `Active cross-border member in ${acc.city}`,
+          moq: 150,
+          priceUsd: 5.80,
+          leadTimeDays: isMfg ? 14 : 18,
+          baseMatch: 95,
+          followsUserBack: true,
+          products: [{
+            id: `prod-init-${acc.partnerId}`,
+            name: `${acc.company} — ${acc.focus} Line`,
+            sku: acc.tradeId,
+            priceUsd: 5.50,
+            moq: 150,
+            fabric: '150–180 GSM Tropical Breathable Weave',
+            sizes: 'S–XXL',
+            colors: 'Sage, Sand, Espresso, Black',
+            climateNote: `Direct ${isMfg ? 'factory' : 'buyer'} listing from ${acc.city}`,
+            image: isMfg ? FALLBACK_APPAREL_IMG : SURYA_BOUTIQUE_IMG
+          }]
+        });
+      });
+    }
+
+    function applyCustomListings() {
+      const activeIds = new Set();
+      (state.customListings || []).forEach(item => {
+        const target = partners.find(p => p.id === (item.ownerPartnerId || item.partnerId));
+        if (!target || !item.product) return;
+        const derivedId = `${item.product.id}-${target.id}`;
+        activeIds.add(derivedId);
+        const mergedStatus = normalizeHalalStatus(item.product.halalStatus || item.halalStatus || 'halal');
+        const mergedReasons = item.product.halalReasons || item.halalReasons || [];
+        const merged = { ...item.product, id: derivedId, isCustom: true, halalStatus: mergedStatus, halalReasons: mergedReasons };
+        const idx = target.products.findIndex(pr => pr.id === derivedId);
+        if (idx >= 0) target.products[idx] = merged;
+        else target.products.unshift(merged);
+      });
+      partners.forEach(p => {
+        p.products = p.products.filter(pr => !pr.isCustom || activeIds.has(pr.id));
+      });
+    }
+
+    function navigateTo(viewName) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('view-' + viewName);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.toggle('active', tab.dataset.view === viewName));
+      if (viewName === 'discovery') renderPartners();
+      if (viewName === 'shortlist') renderShortlistAndTracker();
+      if (viewName === 'account') renderAccountProfileView();
+    }
+
+    function setGuestPerspective(role) {
+      if (state.account) return;
+      state.guestPerspective = role;
+      document.getElementById('perspImporterBtn').classList.toggle('active', role === 'importer');
+      document.getElementById('perspManufacturerBtn').classList.toggle('active', role === 'manufacturer');
+      renderPartners();
+    }
+
+    function triggerLandingSearch() {
+      document.getElementById('discoverySearchInput').value = document.getElementById('landingSearchInput').value.trim();
+      navigateTo('discovery');
+    }
+
+    function setAuthMode(mode) {
+      state.authMode = mode;
+      document.getElementById('modeRegisterBtn').classList.toggle('active', mode === 'register');
+      document.getElementById('modeSignInBtn').classList.toggle('active', mode === 'signin');
+      document.getElementById('registerFields').style.display = mode === 'register' ? 'block' : 'none';
+      document.getElementById('authPanelTitle').textContent = mode === 'register' ? t('authCreateTitle') : t('authSignInTitle');
+      document.getElementById('authSubmitBtn').textContent = mode === 'register' ? t('completeRegBtn') : t('signInBtn');
+    }
+
+    function selectRegisterRole(role) {
+      state.registerRole = role;
+      document.getElementById('roleOptImporter').classList.toggle('selected', role === 'importer');
+      document.getElementById('roleOptManufacturer').classList.toggle('selected', role === 'manufacturer');
+    }
+
+    async function handleAccountSubmit(event) {
+      event.preventDefault();
+      const errEl = document.getElementById('authErrorMsg');
+      errEl.style.display = 'none';
+      const email = document.getElementById('authEmailInput').value.trim().toLowerCase();
+      const password = document.getElementById('authPasswordInput').value.trim();
+
+      if (backendConnected) {
+        try {
+          if (state.authMode === 'signin') {
+            const data = await apiRequest('/api/auth/signin', { method: 'POST', body: JSON.stringify({ email, password }) });
+            state.account = data.account;
+          } else {
+            const company = document.getElementById('regCompanyInput').value.trim();
+            const city = document.getElementById('regCityInput').value.trim();
+            const focus = document.getElementById('regFocusInput').value;
+            const data = await apiRequest('/api/auth/register', { method: 'POST', body: JSON.stringify({ role: state.registerRole, company, city, focus, email, password }) });
+            state.account = data.account;
+          }
+          localStorage.setItem('apparelbiz_session_account', JSON.stringify(state.account));
+          await syncFromBackend();
+          showToast(`${state.account.company}`);
+          return;
+        } catch (err) {
+          errEl.textContent = err.message;
+          errEl.style.display = 'block';
+          return;
+        }
+      }
+
+      if (state.authMode === 'signin') {
+        const found = state.registeredAccounts.find(a => a.email === email && a.password === password);
+        if (!found) {
+          errEl.textContent = 'Invalid email or password.';
+          errEl.style.display = 'block';
+          return;
+        }
+        state.account = found;
+      } else {
+        const company = document.getElementById('regCompanyInput').value.trim();
+        const city = document.getElementById('regCityInput').value.trim();
+        const focus = document.getElementById('regFocusInput').value;
+        if (!company || !city || password.length < 6) {
+          errEl.textContent = 'Please complete all fields (password min 6 chars).';
+          errEl.style.display = 'block';
+          return;
+        }
+        if (state.registeredAccounts.some(a => a.email === email)) {
+          errEl.textContent = 'An account with this email already exists.';
+          errEl.style.display = 'block';
+          return;
+        }
+        const newAcc = {
+          email,
+          password,
+          role: state.registerRole,
+          company,
+          city,
+          focus,
+          tradeId: (state.registerRole === 'manufacturer' ? 'CN-MFG-' : 'ID-IMP-') + Math.floor(300 + Math.random() * 699),
+          partnerId: 'member-' + Date.now()
+        };
+        state.registeredAccounts.push(newAcc);
+        state.account = newAcc;
+        saveOfflineState();
+      }
+      localStorage.setItem('apparelbiz_session_account', JSON.stringify(state.account));
+      await syncFromBackend();
+      showToast(`${state.account.company}`);
+    }
+
+    async function handleUpdateAccountProfile(event) {
+      event.preventDefault();
+      if (!state.account) return;
+      const company = document.getElementById('mgmtCompanyInput').value.trim();
+      const city = document.getElementById('mgmtCityInput').value.trim();
+      const focus = document.getElementById('mgmtFocusInput').value.trim();
+
+      if (backendConnected) {
+        try {
+          const data = await apiRequest('/api/profile', { method: 'PUT', body: JSON.stringify({ email: state.account.email, company, city, focus }) });
+          state.account = data.account;
+        } catch (err) {
+          showToast(err.message);
+          return;
+        }
+      } else {
+        state.account.company = company;
+        state.account.city = city;
+        state.account.focus = focus;
+        const idx = state.registeredAccounts.findIndex(a => a.email === state.account.email);
+        if (idx >= 0) state.registeredAccounts[idx] = { ...state.account };
+        saveOfflineState();
+      }
+      localStorage.setItem('apparelbiz_session_account', JSON.stringify(state.account));
+      await syncFromBackend();
+      showToast(t('toastProfileUpdated'));
+    }
+
+    function signOutAccount() {
+      state.account = null;
+      localStorage.removeItem('apparelbiz_session_account');
+      renderHeaderAndStrip();
+      renderAccountProfileView();
+      renderPartners();
+      showToast(t('toastSignedOut'));
+    }
+
+    function renderHeaderAndStrip() {
+      const statusEl = document.getElementById('accountStatusDisplay');
+      const guestWrap = document.getElementById('guestPerspectiveWrap');
+      const authBtnText = document.getElementById('headerAuthText');
+
+      if (state.account) {
+        const isImp = state.account.role === 'importer';
+        const roleLabel = isImp ? t('roleImporter') : t('roleManufacturer');
+        statusEl.innerHTML = `
+          <span class="role-pill ${state.account.role}">${roleLabel} (${t('roleLocked')})</span>
+          <strong style="margin-left:8px;">${state.account.company}</strong>
+          <span style="color:var(--text-muted); margin-left:6px;">• ${state.account.city} • ID: ${state.account.tradeId}</span>
+        `;
+        guestWrap.style.display = 'none';
+        authBtnText.textContent = `${state.account.company.slice(0, 18)} • ${t('profileSuffix')}`;
+      } else {
+        statusEl.innerHTML = `
+          <span class="role-pill guest">${t('guestPill')}</span>
+          <span style="color: var(--text-secondary); margin-left: 6px;">${t('guestNotice')}</span>
+        `;
+        guestWrap.style.display = 'flex';
+        authBtnText.textContent = t('authBtnGuest');
+      }
+
+      const actorId = getActiveActorId();
+      const totalMsgs = partners
+        .filter(p => p.id !== actorId)
+        .reduce((sum, p) => sum + (state.conversations[getConversationKey(actorId, p.id)] || []).length, 0);
+      document.getElementById('msgBadgeCount').textContent = totalMsgs;
+    }
+
+    function renderAccountProfileView() {
+      const signedInView = document.getElementById('signedInAccountView');
+      const guestView = document.getElementById('guestAuthView');
+      if (!state.account) {
+        signedInView.style.display = 'none';
+        guestView.style.display = 'grid';
+        return;
+      }
+      signedInView.style.display = 'block';
+      guestView.style.display = 'none';
+      document.getElementById('mgmtTradeIdBadge').textContent = `Trade ID: ${state.account.tradeId}`;
+      document.getElementById('mgmtRoleText').textContent = state.account.role === 'importer' ? t('roleImporter') : t('roleManufacturer');
+      document.getElementById('mgmtEmailText').textContent = state.account.email;
+      document.getElementById('mgmtCompanyInput').value = state.account.company;
+      document.getElementById('mgmtCityInput').value = state.account.city;
+      document.getElementById('mgmtFocusInput').value = state.account.focus || '';
+      document.getElementById('accountsSyncLabel').textContent = backendConnected ? t('serverSynced') : t('localSynced');
+
+      document.getElementById('savedAccountsList').innerHTML = (state.registeredAccounts || []).map(acc => `
+        <div style="padding:8px 10px;border:1px solid var(--border-light);border-radius:6px;margin-bottom:6px;display:flex;justify-content:space-between;">
+          <div>
+            <strong>${acc.company}</strong>
+            <div style="font-size:12px;color:var(--text-secondary);">${acc.email} • ${acc.role === 'importer' ? t('roleImporter') : t('roleManufacturer')}</div>
+          </div>
+          ${acc.email === state.account.email ? `<span class="verified-badge">${t('activeBadge')}</span>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function togglePostListingPanel() {
+      if (!state.account) { showToast(t('toastSignInFirst')); navigateTo('account'); return; }
+      const panel = document.getElementById('postListingPanel');
+      panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+    }
+
+    async function handleCreateListing(event) {
+      event.preventDefault();
+      if (!state.account) return;
+      const title = document.getElementById('postTitleInput').value.trim();
+      const category = document.getElementById('postCategorySelect').value;
+      const priceUsd = Number(document.getElementById('postPriceInput').value) || 5.20;
+      const moq = Number(document.getElementById('postMoqInput').value) || 150;
+      const fabric = document.getElementById('postFabricInput').value.trim();
+      const sizes = document.getElementById('postSizesInput').value.trim();
+      const image = document.getElementById('postPhotoUrlInput').value.trim() || FALLBACK_APPAREL_IMG;
+      const climateNote = document.getElementById('postNotesInput').value.trim();
+
+      const certified = Boolean(document.getElementById('postHalalCertInput')?.checked);
+      const declaration = document.getElementById('postHalalDeclarationSelect')?.value || 'auto';
+      const halalCheck = evaluateHalalListing({ title, category, fabric, climateNote, certified, declaration });
+      const listing = {
+        id: 'listing-' + Date.now(),
+        ownerEmail: state.account.email,
+        ownerPartnerId: state.account.partnerId,
+        category,
+        halalStatus: halalCheck.status,
+        halalReasons: halalCheck.reasons,
+        halalCertified: certified,
+        product: {
+          id: 'prod-' + Date.now(),
+          halalStatus: halalCheck.status,
+          halalReasons: halalCheck.reasons,
+          halalCertified: certified,
+          name: title,
+          modest: ABX.read(),
+          sku: 'CST-' + Math.floor(100 + Math.random() * 900),
+          priceUsd,
+          moq,
+          fabric,
+          sizes,
+          colors: sizes,
+          climateNote,
+          image
+        }
+      };
+
+      if (backendConnected) {
+        await apiRequest('/api/listings', { method: 'POST', body: JSON.stringify(listing) });
+      } else {
+        state.customListings.unshift(listing);
+        saveOfflineState();
+      }
+      event.target.reset();
+      document.getElementById('postListingPanel').style.display = 'none';
+      await syncFromBackend();
+      updatePostHalalPreview();
+      if (halalCheck.status === 'non_halal') {
+        showToast(`${title} — Published & highlighted as NON-HALAL / HARAM`);
+      } else {
+        showToast(`${title} — ${halalCheck.status === 'needs_review' ? 'Needs Review' : 'Halal'}`);
+      }
+    }
+
+    async function deleteListing(editKey) {
+      if (backendConnected) {
+        await apiRequest(`/api/listings/${encodeURIComponent(editKey)}`, { method: 'DELETE' });
+      } else {
+        state.customListings = state.customListings.filter(l => l.id !== editKey);
+        saveOfflineState();
+      }
+      await syncFromBackend();
+      showToast(t('toastListingRemoved'));
+    }
+
+    function renderMyPostedListings() {
+      const panel = document.getElementById('myPostedListingsPanel');
+      const container = document.getElementById('myPostedListingsContainer');
+      if (!state.account) { panel.style.display = 'none'; return; }
+      panel.style.display = 'block';
+
+      const mine = (state.customListings || []).filter(l => l.ownerPartnerId === state.account.partnerId);
+      document.getElementById('myPostedListingsHeading').textContent = `${t('myListingsHeading')} (${mine.length})`;
+      if (!mine.length) {
+        container.innerHTML = `<p style="font-size:13px;color:var(--text-secondary);">${t('noCustomListings')}</p>`;
+        return;
+      }
+      container.innerHTML = mine.map(item => `
+        <div class="inquiry-row ${normalizeHalalStatus(item.halalStatus || item.product?.halalStatus) === 'non_halal' ? 'is-non-halal is-haram' : ''}">
+          <div>
+            <strong>${item.product.name}</strong> ${renderHalalBadgeHtml(item)}
+            <div style="font-size:12.5px;color:var(--text-secondary);">${item.product.fabric} • MOQ ${item.product.moq} pcs • ${formatDualPrice(item.product.priceUsd)}</div>
+          </div>
+          <button type="button" class="btn-outline-sm" onclick="deleteListing('${item.id}')">${t('deleteBtn')}</button>
+        </div>
+      `).join('');
+    }
+
+    function updateFilterLabels() {
+      document.getElementById('moqValDisplay').textContent = `${Number(document.getElementById('moqSlider').value).toLocaleString()} pcs`;
+      document.getElementById('priceValDisplay').textContent = `$${Number(document.getElementById('priceSlider').value).toFixed(2)} / pc`;
+    }
+
+    function resetDiscoveryFilters() {
+      activeCategory = 'All Categories';
+      document.getElementById('discoverySearchInput').value = '';
+      document.getElementById('moqSlider').value = 1000;
+      document.getElementById('priceSlider').value = 15;
+      updateFilterLabels();
+      applyTranslations();
+      renderPartners();
+    }
+
+    function getFollowStatus(partner) {
+      const actorId = getActiveActorId();
+      const myFollows = state.followsByPartner[actorId] || [];
+      const theirFollows = state.followsByPartner[partner.id] || [];
+      const userFollows = myFollows.includes(partner.id);
+      const partnerFollowsBack = theirFollows.includes(actorId) || !!partner.followsUserBack;
+      return { userFollows, partnerFollowsBack, isMutual: userFollows && partnerFollowsBack };
+    }
+
+    async function toggleFollowPartner(partnerId) {
+      if (!state.account) { showToast(t('toastSignInFollow')); navigateTo('account'); return; }
+      if (backendConnected) {
+        await apiRequest('/api/follows/toggle', {
+          method: 'POST',
+          body: JSON.stringify({ actorPartnerId: state.account.partnerId, targetPartnerId: partnerId })
+        });
+      } else {
+        const actorId = state.account.partnerId;
+        const list = state.followsByPartner[actorId] || [];
+        const idx = list.indexOf(partnerId);
+        if (idx >= 0) list.splice(idx, 1);
+        else list.push(partnerId);
+        state.followsByPartner[actorId] = list;
+        saveOfflineState();
+      }
+      await syncFromBackend();
+    }
+
+
+    function openTrustBreakdownModal(partnerId) {
+      const p = partners.find(item => item.id === partnerId);
+      const fw = window.ApparelBizFramework;
+      if (!p || !fw || typeof fw.computeTrustBreakdown !== 'function') return;
+      const info = fw.computeTrustBreakdown(p);
+      let modal = document.getElementById('trustBreakdownModal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'trustBreakdownModal';
+        modal.className = 'modal-backdrop';
+        modal.onclick = (e) => { if (e.target === modal) modal.classList.remove('open'); };
+        modal.innerHTML = `
+          <div class="modal-box" style="max-width:540px;">
+            <div class="modal-header">
+              <div>
+                <div class="modal-title" id="trustModalTitle">Trust Score Breakdown</div>
+                <div style="font-size:12.5px;color:var(--text-secondary);" id="trustModalSub"></div>
+              </div>
+              <button class="close-btn" onclick="document.getElementById('trustBreakdownModal').classList.remove('open')">✕</button>
+            </div>
+            <div id="trustModalBody"></div>
+          </div>
+        `;
+        document.body.appendChild(modal);
+      }
+      document.getElementById('trustModalTitle').textContent = `${p.name}`;
+      document.getElementById('trustModalSub').textContent = `${info.tier} — ${info.score}/100`;
+      const rows = info.breakdown.map(b =>
+        `<div style="display:flex;justify-content:space-between;padding:8px 10px;border:1px solid var(--border-light);border-radius:8px;margin-bottom:6px;background:var(--bg-page);">
+          <div><strong>${b.label}</strong><div style="font-size:12px;color:var(--text-secondary);">${b.detail}</div></div>
+          <div style="font-weight:700;color:var(--accent-crimson);">${b.pts}/${b.max} pts</div>
+        </div>`
+      ).join('');
+      document.getElementById('trustModalBody').innerHTML = `
+        <div style="background:var(--bg-warm-tint);border:1px solid #ecd9be;border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:13px;">
+          <div><strong>Formula:</strong> ${info.formula}</div>
+          <div style="margin-top:4px;"><strong>Reasoning:</strong> ${info.reasoning}</div>
+        </div>
+        ${rows}
+      `;
+      modal.classList.add('open');
+    }
+
+
+    function renderPartners() {
+      renderMyPostedListings();
+      const targetSide = getActiveSide() === 'importer' ? 'manufacturer' : 'importer';
+      const query = document.getElementById('discoverySearchInput').value.trim().toLowerCase();
+      const maxMoq = Number(document.getElementById('moqSlider').value);
+      const maxPrice = Number(document.getElementById('priceSlider').value);
+
+      const excludeHaram = document.getElementById('fwExcludeHaram')?.checked;
+      const halalOnly = document.getElementById('fwHalalOnly')?.checked;
+      const fw = window.ApparelBizFramework;
+
+      const filtered = partners.filter(p => {
+        if (p.side !== targetSide) return false;
+        if (activeCategory !== 'All Categories' && !p.categories.includes(activeCategory)) return false;
+        if (p.moq > maxMoq || p.priceUsd > maxPrice) return false;
+        const productStatuses = (p.products || []).map(pr => normalizeHalalStatus(pr.halalStatus));
+        const hasPendingOrNonHalal = productStatuses.some(st => st === 'non_halal' || st === 'needs_review')
+          || String(p.halalStatus || '').toLowerCase() === 'halal_pending';
+        if (halalOnly && (!p.halalCertId || hasPendingOrNonHalal || String(p.halalIssuer || '').toLowerCase().includes('pending'))) return false;
+        if (targetSide === 'manufacturer' && !ABX.moqOk(p)) return false;
+        if (activeHalalFilter !== 'all') {
+          if (activeHalalFilter === 'non_halal' && !productStatuses.includes('non_halal')) return false;
+          if (activeHalalFilter === 'needs_review' && !productStatuses.includes('needs_review')) return false;
+          if (activeHalalFilter === 'halal' && (!p.halalCertId || hasPendingOrNonHalal)) return false;
+        }
+        if (excludeHaram && productStatuses.includes('non_halal')) return false;
+        if (excludeHaram && fw && typeof fw.scanTextForHaram === 'function') {
+          const hayMat = [p.fabricSpec, ...p.products.map(pr => pr.fabric || '')].join(' ');
+          if (!fw.scanTextForHaram(hayMat).clean) return false;
+        }
+        if (query) {
+          const hay = [p.name, p.city, p.fabricSpec, ...p.products.map(pr => pr.name)].join(' ').toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (targetSide === 'manufacturer') filtered.sort((a, b) => ABX.score(b) - ABX.score(a));
+
+      document.getElementById('resultsHeading').textContent = targetSide === 'manufacturer'
+        ? t('resultsManufacturers')
+        : t('resultsBuyers');
+      document.getElementById('resultsCountLabel').textContent = t('showingPartners', { n: filtered.length });
+
+      document.getElementById('partnerListContainer').innerHTML = filtered.map((p, idx) => {
+        const fStatus = getFollowStatus(p);
+        const followLabel = fStatus.isMutual ? t('mutualFollowBtn') : fStatus.userFollows ? t('followingBtn') : t('followBtn');
+        const followClass = fStatus.isMutual ? 'follow-btn mutual' : fStatus.userFollows ? 'follow-btn following' : 'follow-btn';
+        const isComparing = state.compareIds.includes(p.id);
+        const trust = fw && fw.computeTrustBadge ? fw.computeTrustBadge(p) : { tier: 'Verified Member', score: 85, badgeClass: 'trust-tier-standard' };
+        const halalBadge = p.halalCertId
+          ? `<span class="halal-badge">✓ Halal Verified • ${p.halalCertId}</span>`
+          : `<span class="haram-alert-badge">Halal Pending</span>`;
+        const matScan = fw && fw.scanTextForHaram ? fw.scanTextForHaram([p.fabricSpec, ...p.products.map(pr => pr.fabric || '')].join(' ')) : { clean: true, hits: [] };
+        const haramBadge = matScan.clean ? '' : `<span class="haram-alert-badge">⚠ Flagged: ${matScan.hits.join(', ')}</span>`;
+        const ratingVal = Number(p.rating || 4.6).toFixed(1);
+        const reviewVal = p.reviewCount || 40;
+        const onTimeVal = p.onTimePct || 95;
+
+        const hasNonHalalProduct = p.products.some(pr => normalizeHalalStatus(pr.halalStatus) === 'non_halal');
+        const nonHalalProducts = p.products.filter(pr => normalizeHalalStatus(pr.halalStatus) === 'non_halal');
+        const partnerCardClass = hasNonHalalProduct ? 'partner-card has-non-halal' : 'partner-card';
+        const partnerAlertBanner = hasNonHalalProduct
+          ? `<div class="halal-status-banner non_halal">⚠ <strong>NON-HALAL / HARAM LISTING ALERT:</strong> ${nonHalalProducts.map(pr => pr.name).join(', ')} is flagged as NON-HALAL so buyers are aware before inquiring.</div>`
+          : '';
+        return `
+          <article class="${partnerCardClass}">
+            <div class="partner-visual">
+              <img src="${p.image}" alt="${p.name}" />
+              <div class="visual-overlay">
+                <div class="visual-tag">${p.visualTag}</div>
+                <div class="visual-caption">${p.visualCaption}</div>
+              </div>
+            </div>
+            <div class="partner-body">
+              <div class="partner-title-row">
+                <span class="rank-badge">#${idx + 1}</span>
+                <h2 class="partner-name">${p.name}</h2>
+                <button type="button" class="trust-badge ${trust.badgeClass}" style="cursor:pointer;" title="Click for trust score calculation & reasoning" onclick="openTrustBreakdownModal('${p.id}')">★ ${trust.tier} (${trust.score})</button>
+                ${halalBadge}
+                ${haramBadge}
+                ${p.side === 'manufacturer' ? ABX.badge(p) : ''}
+                ${trust.hasHistory ? `<span class="rating-row"><span class="rating-stars">★★★★★</span> <strong>${ratingVal}</strong> (${reviewVal}) • ${onTimeVal}% on-time</span>` : `<span class="rating-row">No trades yet</span>`}
+                <button type="button" class="${followClass}" onclick="toggleFollowPartner('${p.id}')">${followLabel}</button>
+              </div>
+              <div class="partner-meta"><span>📍 ${p.city}</span> <span class="contact-highlight">${p.contactName} • ${p.contactRole}</span></div>
+              <div class="spec-line"><strong>${t('specialtyLabel')}</strong> ${p.fabricSpec}</div>
+              <div class="climate-line"><strong>${t('climateFitLabel')}</strong> ${p.climateFit}</div>
+              <div class="product-chips">
+                ${p.products.map(pr => {
+                  const st = normalizeHalalStatus(pr.halalStatus);
+                  const chipCls = st === 'non_halal' ? 'product-chip is-non-halal' : st === 'needs_review' ? 'product-chip is-needs-review' : 'product-chip';
+                  const tag = st === 'non_halal' ? ' [NON-HALAL]' : st === 'needs_review' ? ' [REVIEW]' : ' [HALAL]';
+                  return `<button type="button" class="${chipCls}" onclick="openInspectModal('${p.id}', 'products', '${pr.id}')">🧵 ${pr.name}${tag} • $${pr.priceUsd.toFixed(2)}</button>`;
+                }).join('')}
+                ${partnerAlertBanner}
+              </div>
+            </div>
+            <div class="partner-aside">
+              <div class="match-score-box">
+                <div class="match-pct">${p.baseMatch}%</div>
+                <div class="match-label">${t('aiMatchLabel')}</div>
+              </div>
+              <div class="commercial-stats">
+                <div><strong>MOQ:</strong> ${p.moq} pcs</div>
+                <div><strong>${formatDualPrice(p.priceUsd)}</strong> / pc</div>
+                <div><strong>${t('leadTimeLabel')}</strong> ${p.leadTimeDays} ${t('daysUnit')}</div>
+              </div>
+              <div class="aside-actions">
+                <button type="button" class="btn-primary-crimson" style="width:100%;justify-content:center;font-size:13px;" onclick="openInspectModal('${p.id}', 'products')">${t('inspectRfqBtn')}</button>
+                <div class="aside-secondary-row">
+                  <button type="button" class="btn-outline-sm ${isComparing ? 'active' : ''}" onclick="toggleCompare('${p.id}')">⚖️ ${isComparing ? t('comparingBtn') : t('compareBtn')}</button>
+                  <button type="button" class="btn-outline-sm" onclick="openChatModal('${p.id}')">💬 ${t('messageBtn')}</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleCompare(partnerId) {
+      const idx = state.compareIds.indexOf(partnerId);
+      if (idx >= 0) state.compareIds.splice(idx, 1);
+      else if (state.compareIds.length < 3) state.compareIds.push(partnerId);
+      renderPartners();
+    }
+
+    function openInspectModal(partnerId, tab = 'products', productId = null) {
+      const partner = partners.find(p => p.id === partnerId);
+      if (!partner) return;
+      currentInspectPartnerId = partnerId;
+      currentInspectProductId = productId || partner.products[0].id;
+      document.getElementById('inspectModalTitle').textContent = partner.name;
+      document.getElementById('inspectModalSub').textContent = `${partner.city} • ${partner.contactName}`;
+
+      const opts = partner.products.map(pr => `<option value="${pr.id}">${pr.name} ($${pr.priceUsd.toFixed(2)}/pc)</option>`).join('');
+      document.getElementById('sampleProductSelect').innerHTML = opts;
+      document.getElementById('rfqProductSelect').innerHTML = opts;
+
+      switchInspectTab(tab);
+      const prod = partner.products.find(pr => pr.id === currentInspectProductId) || partner.products[0];
+      const prodStatus = normalizeHalalStatus(prod.halalStatus);
+      const prodBanner = prodStatus === 'non_halal'
+        ? `<div class="halal-status-banner non_halal" style="margin-bottom:12px;">⚠ <strong>NON-HALAL / HARAM PRODUCT:</strong> This listing is explicitly marked as NON-HALAL so buyers are aware of its Halal status. (${(prod.halalReasons || ['Non-Halal material']).join(', ')})</div>`
+        : prodStatus === 'needs_review'
+        ? `<div class="halal-status-banner needs_review" style="margin-bottom:12px;">⏳ <strong>NEEDS REVIEW:</strong> Halal certification or material review pending.</div>`
+        : `<div class="halal-status-banner halal" style="margin-bottom:12px;">✓ <strong>HALAL COMPLIANT:</strong> Screened as Halal / compliant.</div>`;
+      document.getElementById('selectedProductDetail').innerHTML = `
+        ${prodBanner}
+        <div class="spec-grid-2">
+          <div class="spec-box"><div class="spec-box-label">${t('itemLabel')}</div><div class="spec-box-val">${prod.name} (${prod.sku})</div></div>
+          <div class="spec-box"><div class="spec-box-label">${t('unitPriceMoqLabel')}</div><div class="spec-box-val">${formatDualPrice(prod.priceUsd)} • ${prod.moq} pcs</div></div>
+          <div class="spec-box"><div class="spec-box-label">${t('fabricLabel')}</div><div class="spec-box-val">${prod.fabric}</div></div>
+          <div class="spec-box"><div class="spec-box-label">${t('sizesColorsLabel')}</div><div class="spec-box-val">${prod.sizes} • ${prod.colors}</div></div>
+        </div>
+      `;
+      document.getElementById('inspectModal').classList.add('open');
+    }
+
+    function closeInspectModal() { document.getElementById('inspectModal').classList.remove('open'); }
+    function switchInspectTab(tabName) {
+      document.querySelectorAll('.modal-tab').forEach(t => t.classList.toggle('active', t.dataset.mtab === tabName));
+      document.getElementById('inspectTabProducts').style.display = tabName === 'products' ? 'block' : 'none';
+      document.getElementById('inspectTabSample').style.display = tabName === 'sample' ? 'block' : 'none';
+      document.getElementById('inspectTabRfq').style.display = tabName === 'rfq' ? 'block' : 'none';
+    }
+
+    async function appendMessageOfflineOrOnline(senderPartnerId, targetPartnerId, senderEmail, sender, text) {
+      if (backendConnected) {
+        await apiRequest('/api/messages', {
+          method: 'POST',
+          body: JSON.stringify({ senderPartnerId, targetPartnerId, senderEmail, sender, text })
+        });
+      } else {
+        const key = getConversationKey(senderPartnerId, targetPartnerId);
+        const list = state.conversations[key] || [];
+        list.push({
+          senderPartnerId,
+          senderEmail,
+          sender,
+          text,
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        });
+        state.conversations[key] = list;
+        saveOfflineState();
+      }
+    }
+
+    async function submitSampleRequest(event) {
+      event.preventDefault();
+      if (!state.account) { showToast(t('toastSignInReq')); navigateTo('account'); return; }
+      const partner = partners.find(p => p.id === currentInspectPartnerId);
+      const prod = partner.products.find(pr => pr.id === document.getElementById('sampleProductSelect').value) || partner.products[0];
+      const qty = Number(document.getElementById('sampleQtyInput').value);
+      const courier = document.getElementById('sampleCourierSelect').value;
+
+      const record = {
+        id: 'SMP-' + Math.floor(1000 + Math.random() * 9000),
+        type: state.account.role === 'manufacturer' ? 'Sample Sent' : 'Sample Request',
+        partnerId: partner.id,
+        partnerName: partner.name,
+        itemName: prod.name,
+        qty,
+        detail: courier,
+        status: 'Submitted',
+        date: new Date().toLocaleDateString()
+      };
+
+      if (backendConnected) {
+        await apiRequest('/api/inquiries', { method: 'POST', body: JSON.stringify({ actorPartnerId: state.account.partnerId, record }) });
+      } else {
+        const list = state.inquiriesByPartner[state.account.partnerId] || [];
+        list.unshift(record);
+        state.inquiriesByPartner[state.account.partnerId] = list;
+        saveOfflineState();
+      }
+
+      await appendMessageOfflineOrOnline(
+        state.account.partnerId,
+        partner.id,
+        state.account.email,
+        state.account.company,
+        `📦 [${record.id}] ${record.type}: ${qty} pcs of "${prod.name}" via ${courier}`
+      );
+      closeInspectModal();
+      await syncFromBackend();
+      openChatModal(partner.id);
+    }
+
+    async function submitBulkRfq(event) {
+      event.preventDefault();
+      if (!state.account) { showToast(t('toastSignInReq')); navigateTo('account'); return; }
+      const partner = partners.find(p => p.id === currentInspectPartnerId);
+      const prod = partner.products.find(pr => pr.id === document.getElementById('rfqProductSelect').value) || partner.products[0];
+      const qty = Number(document.getElementById('rfqQtyInput').value);
+      const price = Number(document.getElementById('rfqTargetPriceInput').value);
+
+      const record = {
+        id: 'RFQ-' + Math.floor(1000 + Math.random() * 9000),
+        type: 'Bulk RFQ',
+        partnerId: partner.id,
+        partnerName: partner.name,
+        itemName: prod.name,
+        qty,
+        detail: `Target $${price.toFixed(2)}/pc`,
+        status: 'Submitted',
+        date: new Date().toLocaleDateString()
+      };
+
+      if (backendConnected) {
+        await apiRequest('/api/inquiries', { method: 'POST', body: JSON.stringify({ actorPartnerId: state.account.partnerId, record }) });
+      } else {
+        const list = state.inquiriesByPartner[state.account.partnerId] || [];
+        list.unshift(record);
+        state.inquiriesByPartner[state.account.partnerId] = list;
+        saveOfflineState();
+      }
+
+      await appendMessageOfflineOrOnline(
+        state.account.partnerId,
+        partner.id,
+        state.account.email,
+        state.account.company,
+        `📋 [${record.id}] Official RFQ: ${qty} pcs of "${prod.name}" at $${price.toFixed(2)}/pc`
+      );
+      closeInspectModal();
+      await syncFromBackend();
+      openChatModal(partner.id);
+    }
+
+    function renderShortlistAndTracker() {
+      const selected = state.compareIds.map(id => partners.find(p => p.id === id)).filter(Boolean);
+      document.getElementById('compareContainer').innerHTML = !selected.length
+        ? `<p style="font-size:13.5px;color:var(--text-secondary);">${t('noCompareSelected')}</p>`
+        : `<div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>Partner</th>${selected.map(p => `<td><strong>${p.name}</strong></td>`).join('')}</tr></thead><tbody><tr><th>MOQ</th>${selected.map(p => `<td>${p.moq} pcs</td>`).join('')}</tr><tr><th>Price</th>${selected.map(p => `<td>${formatDualPrice(p.priceUsd)}</td>`).join('')}</tr><tr><th>Halal Verification</th>${selected.map(p => `<td>${p.halalCertId ? '✓ ' + p.halalCertId : 'Pending'}</td>`).join('')}</tr><tr><th>Supplier Rating</th>${selected.map(p => `<td>${(p.completedOrders || p.platformTenureMonths) ? `★ ${Number(p.rating || 0).toFixed(1)} (${p.reviewCount || 0} reviews, ${p.onTimePct || 0}% on-time)` : 'No trades yet'}</td>`).join('')}</tr></tbody></table></div>`;
+
+      const actorId = getActiveActorId();
+      const inquiries = state.inquiriesByPartner[actorId] || [];
+      document.getElementById('inquiryTotalBadge').textContent = t('activeRecords', { n: inquiries.length });
+      document.getElementById('inquiriesContainer').innerHTML = !inquiries.length
+        ? `<p style="font-size:13.5px;color:var(--text-secondary);">${t('noInquiriesYet')}</p>`
+        : inquiries.map(inq => `
+            <div class="inquiry-row">
+              <div><span class="inq-id">${inq.id}</span> <strong>${inq.type}: ${inq.itemName}</strong> (${inq.partnerName} • ${inq.qty} pcs)</div>
+              <span class="status-pill">${inq.status}</span>
+            </div>
+          `).join('');
+    }
+
+    function openChatModal(partnerId = null) {
+      const actorId = getActiveActorId();
+      const visible = partners.filter(p => p.id !== actorId);
+      if (partnerId && visible.some(p => p.id === partnerId)) activeChatPartnerId = partnerId;
+      else if (!visible.some(p => p.id === activeChatPartnerId) && visible[0]) activeChatPartnerId = visible[0].id;
+      document.getElementById('chatModal').classList.add('open');
+      renderChatModal();
+    }
+
+    function closeChatModal() { document.getElementById('chatModal').classList.remove('open'); }
+
+    function renderChatModal() {
+      const actorId = getActiveActorId();
+      const visible = partners.filter(p => p.id !== actorId);
+      const partner = partners.find(p => p.id === activeChatPartnerId) || visible[0];
+      if (!partner) return;
+
+      const fStatus = getFollowStatus(partner);
+      const msgs = state.conversations[getConversationKey(actorId, partner.id)] || [];
+      const sentCount = msgs.filter(m => m.senderPartnerId === actorId).length;
+      const limitReached = !fStatus.isMutual && sentCount >= 3;
+
+      document.getElementById('chatPartnerList').innerHTML = visible.map(p => {
+        const count = (state.conversations[getConversationKey(actorId, p.id)] || []).length;
+        return `<button type="button" class="chat-partner-btn ${p.id === partner.id ? 'active' : ''}" onclick="activeChatPartnerId='${p.id}'; renderChatModal();"><div>${p.name}</div><div style="font-size:11px;color:var(--text-muted);">${count} msg</div></button>`;
+      }).join('');
+
+      const banner = document.getElementById('dmRuleBanner');
+      banner.className = fStatus.isMutual ? 'dm-status-banner mutual' : 'dm-status-banner';
+      banner.innerHTML = fStatus.isMutual
+        ? `<span>${t('mutualBanner')} <strong>${partner.name}</strong></span>`
+        : `<span>${t('introLimitBanner', { n: Math.max(0, 3 - sentCount) })}</span> <button type="button" class="follow-btn" onclick="toggleFollowPartner('${partner.id}')">${t('followBtn')}</button>`;
+
+      const feed = document.getElementById('chatFeedContainer');
+      feed.innerHTML = !msgs.length
+        ? `<div style="text-align:center;color:var(--text-muted);font-size:13px;margin:auto;">${t('startConversationWith')} ${partner.name}.</div>`
+        : msgs.map(m => {
+            const out = m.senderPartnerId === actorId;
+            return `<div class="msg-bubble ${out ? 'outgoing' : 'incoming'}"><div>${m.text}</div><div class="msg-meta">${out ? t('youLabel') : m.sender} • ${m.time}</div></div>`;
+          }).join('');
+      feed.scrollTop = feed.scrollHeight;
+
+      const input = document.getElementById('chatMessageInput');
+      const btn = document.getElementById('chatSendBtn');
+      input.disabled = limitReached;
+      btn.disabled = limitReached;
+    }
+
+    async function sendChatMessage(event) {
+      event.preventDefault();
+      if (!state.account) { showToast(t('toastSignInMsg')); navigateTo('account'); return; }
+      const input = document.getElementById('chatMessageInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      await appendMessageOfflineOrOnline(
+        state.account.partnerId,
+        activeChatPartnerId,
+        state.account.email,
+        state.account.company,
+        text
+      );
+      input.value = '';
+      await syncFromBackend();
+    }
+
+    (async function init() {
+      try {
+        const savedSession = localStorage.getItem('apparelbiz_session_account');
+        if (savedSession) state.account = JSON.parse(savedSession);
+      } catch (e) {}
+
+      setLanguage(currentLang);
+      updateFilterLabels();
+      await syncFromBackend();
+      setInterval(() => { if (backendConnected) syncFromBackend(); }, 5000);
+    })();
+  </script>
+  <script>window.ApparelBizFramework&&window.ApparelBizFramework.runFrameworkQuickCheck();</script>
+</body>
+</html>
