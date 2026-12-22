@@ -3113,6 +3113,17 @@ const ABX=(function(){
   window.handleAccountSubmit = async function (event) {
     event.preventDefault();
     $('authErrorMsg').style.display = 'none';
+    // built-in demo accounts sign in locally, not through Supabase
+    const demo = state.authMode === 'signin' && SEED_ACCOUNTS.find(a =>
+      a.email === $('authEmailInput').value.trim().toLowerCase() && a.password === $('authPasswordInput').value.trim());
+    if (demo) {
+      if (sb) await sb.auth.signOut();
+      state.account = { ...demo };
+      localStorage.setItem('apparelbiz_session_account', JSON.stringify(state.account));
+      await syncFromBackend();
+      syncAccountPartnersIntoCatalog(); renderHeaderAndStrip(); renderAccountProfileView(); renderPartners();
+      return showToast(demo.company);
+    }
     if (!sb) return fail('Could not reach the login service. Check your connection and reload.');
     const email = $('authEmailInput').value.trim().toLowerCase(), password = $('authPasswordInput').value.trim();
     try {
@@ -3130,7 +3141,9 @@ const ABX=(function(){
       showToast(state.account.company);
     } catch (err) { fail(err.message); }
   };
+  const localUpdateProfile = window.handleUpdateAccountProfile;
   window.handleUpdateAccountProfile = async function (event) {
+    if (state.account && !state.account.supabaseId) return localUpdateProfile(event);
     event.preventDefault();
     if (!sb || !state.account) return;
     const changes = { company: $('mgmtCompanyInput').value.trim(), city: $('mgmtCityInput').value.trim(), focus: $('mgmtFocusInput').value.trim() };
@@ -3146,7 +3159,7 @@ const ABX=(function(){
   window.addEventListener('load', async () => {
     const data = sb && (await sb.auth.getSession()).data;
     if (data && data.session) return use(data.session.user).catch(e => showToast(e.message));
-    if (state.account) localSignOut();
+    if (state.account && !SEED_ACCOUNTS.some(a => a.email === state.account.email)) localSignOut();
   });
 })();
 </script>
